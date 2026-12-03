@@ -6,11 +6,16 @@ use App\Enums\ContentStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Post;
+use App\Services\Seo\StructuredDataService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 
 class BlogController extends Controller
 {
+    public function __construct(
+        private readonly StructuredDataService $structuredData,
+    ) {}
+
     public function index(Request $request): View
     {
         $search = trim((string) $request->query('q', ''));
@@ -86,6 +91,7 @@ class BlogController extends Controller
         return view('public.blog.show', [
             'post' => $post,
             'relatedPosts' => $relatedPosts,
+            'jsonLdScripts' => $this->structuredData->forPost($post),
         ]);
     }
 }

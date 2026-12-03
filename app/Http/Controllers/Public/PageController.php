@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Public;
 use App\Http\Controllers\Controller;
 use App\Models\Page;
 use App\Services\Pages\SectionHydratorService;
+use App\Services\Seo\StructuredDataService;
 use App\Support\PageSectionRegistry;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Log;
@@ -14,6 +15,7 @@ class PageController extends Controller
     public function __construct(
         private readonly PageSectionRegistry $registry,
         private readonly SectionHydratorService $hydrator,
+        private readonly StructuredDataService $structuredData,
     ) {}
 
     public function home(): View
@@ -21,7 +23,7 @@ class PageController extends Controller
         $page = Page::query()
             ->published()
             ->homepage()
-            ->with(['activeSections', 'seo'])
+            ->with(['activeSections', 'seo', 'parent'])
             ->first();
 
         if ($page === null) {
@@ -29,6 +31,7 @@ class PageController extends Controller
                 'page' => null,
                 'resolvedSections' => [],
                 'mediaMap' => collect(),
+                'jsonLdScripts' => [],
                 'isPreview' => false,
             ]);
         }
@@ -41,7 +44,7 @@ class PageController extends Controller
         $page = Page::query()
             ->published()
             ->where('slug', $slug)
-            ->with(['activeSections', 'seo'])
+            ->with(['activeSections', 'seo', 'parent'])
             ->firstOrFail();
 
         return $this->renderPage($page);
@@ -49,7 +52,7 @@ class PageController extends Controller
 
     public function preview(Page $page): View
     {
-        $page->load(['activeSections', 'seo']);
+        $page->load(['activeSections', 'seo', 'parent']);
 
         return $this->renderPage($page, isPreview: true);
     }
@@ -88,6 +91,7 @@ class PageController extends Controller
             'page' => $page,
             'resolvedSections' => $resolvedSections,
             'mediaMap' => $mediaMap,
+            'jsonLdScripts' => $this->structuredData->forPage($page),
             'isPreview' => $isPreview,
         ]);
     }
