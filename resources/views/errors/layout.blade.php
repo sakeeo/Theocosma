@@ -4,7 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
-    <title>@yield('code') — @yield('title')</title>
+    <title>@yield('code') — @yield('title') — {{ config('app.name', 'Theocosma') }}</title>
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
+    <link rel="icon" type="image/png" href="{{ asset('images/theocosma-icon-dark.png') }}">
     <style>
         body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; background: #FAFAFA; color: #09090B; display: flex; min-height: 100vh; align-items: center; justify-content: center; padding: 24px; }
         .card { max-width: 440px; width: 100%; background: #FFFFFF; border: 1px solid #E4E4E7; border-radius: 12px; padding: 32px; text-align: center; }

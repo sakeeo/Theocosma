@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Roles &amp; Permissions - {{ config('app.name', 'CMS Admin') }}</title>
+    <title>Roles &amp; Permissions - {{ config('app.name', 'Theocosma') }}</title>
 </head>
 <body class="bg-slate-100 text-slate-900 antialiased">
     <div class="mx-auto max-w-6xl px-4 py-8">

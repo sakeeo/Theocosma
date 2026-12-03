@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="assets/icon.svg" alt="Laravel Company Profile CMS" width="64" height="64" />
+<img src="assets/theocosma-logo.png" alt="Theocosma — Yoursite under control" width="320" />
 
-# Laravel Company Profile CMS
+# Theocosma
 
-**Production-ready Company Profile Website & Custom Editorial Admin CMS**  
+**Yoursite under control** — Production-ready Company Profile Website & Custom Editorial Admin CMS  
 Built with Laravel 13, Tailwind CSS v4, Alpine.js v3, and open-source Spatie packages — **zero Filament, zero N+1 queries, 100% tested.**
 
 <p>
@@ -12,7 +12,7 @@ Built with Laravel 13, Tailwind CSS v4, Alpine.js v3, and open-source Spatie pac
   <img src="https://img.shields.io/badge/PHP-8.3%2B-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP 8.3+" />
   <img src="https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4" />
   <img src="https://img.shields.io/badge/Alpine.js-v3-8BC0D0?style=flat-square&logo=alpinedotjs&logoColor=white" alt="Alpine.js v3" />
-  <img src="https://img.shields.io/badge/Tests-98_Passed-10B981?style=flat-square&logo=pestphp&logoColor=white" alt="98 Tests Passed" />
+  <img src="https://img.shields.io/badge/Tests-100_Passed-10B981?style=flat-square&logo=pestphp&logoColor=white" alt="100 Tests Passed" />
   <img src="https://img.shields.io/badge/PHPStan-0_Errors-4F46E5?style=flat-square" alt="PHPStan 0 Errors" />
   <img src="https://img.shields.io/badge/License-MIT-18181B?style=flat-square" alt="MIT License" />
 </p>
@@ -121,7 +121,7 @@ flowchart LR
 
 - **Backend:** PHP 8.3+, Laravel 13, Spatie (`permission`, `medialibrary`, `settings`, `activitylog`, `sluggable`, `eloquent-sortable`, `query-builder`, `honeypot`, `schema-org`, `sitemap`, `missing-page-redirector`, `backup`), `ralphjsmit/laravel-seo`, `staudenmeir/laravel-adjacency-list`, `stevebauman/purify`, `enshrined/svg-sanitize`.
 - **Frontend:** Blade Components, Tailwind CSS v4 (`@tailwindcss/vite`), Alpine.js v3, Vite 8, Tiptap, SortableJS, Lucide Icons.
-- **Quality & Verification:** Pest PHP (`98/98` tests, `683` assertions), Larastan / PHPStan (`0` errors), Laravel Pint (`PASS`).
+- **Quality & Verification:** Pest PHP (`100/100` tests, `692` assertions), Larastan / PHPStan (`0` errors), Laravel Pint (`PASS`).
 
 ---
 
@@ -175,7 +175,7 @@ php artisan schedule:work
 ## ✅ Quality Assurance & Verification
 
 ```bash
-php artisan test                 # 98 passed (683 assertions)
+php artisan test                 # 100 passed (692 assertions)
 vendor/bin/pint --test           # Code style check
 vendor/bin/phpstan analyse       # Static analysis (0 errors)
 npm run build                    # Production asset bundle

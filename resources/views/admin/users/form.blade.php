@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $user->exists ? 'Edit User' : 'Create User' }} - {{ config('app.name', 'CMS Admin') }}</title>
+    <title>{{ $user->exists ? 'Edit User' : 'Create User' }} - {{ config('app.name', 'Theocosma') }}</title>
 </head>
 <body class="bg-slate-100 text-slate-900 antialiased">
     <div class="mx-auto max-w-2xl px-4 py-8">

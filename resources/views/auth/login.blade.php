@@ -1,6 +1,6 @@
 @extends('layouts.guest')
 
-@section('title', 'Sign In — ' . config('app.name', 'CMS Admin'))
+@section('title', 'Sign In — ' . config('app.name', 'Theocosma'))
 
 @section('content')
     <h1 class="mb-6 text-lg font-semibold text-slate-900">Sign in to Admin Panel</h1>

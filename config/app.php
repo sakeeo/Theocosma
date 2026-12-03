@@ -13,7 +13,9 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Laravel'),
+    'name' => env('APP_NAME', 'Theocosma'),
+
+    'tagline' => env('APP_TAGLINE', 'Yoursite under control'),
 
     /*
     |--------------------------------------------------------------------------

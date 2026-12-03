@@ -4,15 +4,22 @@
 
 @php
     $menuItems = app(\App\Services\Navigation\MenuCacheService::class)->getTree('header');
-    $siteName = $generalSettings->site_name ?: config('app.name', 'Company Profile');
+    $siteName = $generalSettings->site_name ?: config('app.name', 'Theocosma');
+    $logoUrl = null;
+    if ($generalSettings->logo_media_id) {
+        $logoAsset = \App\Models\MediaAsset::query()->with('media')->find($generalSettings->logo_media_id);
+        $logoUrl = $logoAsset?->url('medium') ?: $logoAsset?->url();
+    }
 @endphp
 
 <header x-data="{ mobileOpen: false }" class="sticky top-0 z-40 border-b border-zinc-200/80 bg-white/95 backdrop-blur">
     <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <a href="{{ url('/') }}" class="flex items-center gap-2.5 text-base font-semibold tracking-tight text-zinc-950">
-            <span class="flex size-8 items-center justify-center rounded-lg bg-zinc-950 text-xs font-bold text-white">
-                {{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr($siteName, 0, 2)) }}
-            </span>
+            @if ($logoUrl)
+                <img src="{{ $logoUrl }}" alt="{{ $siteName }}" class="h-8 w-auto object-contain" />
+            @else
+                <img src="{{ asset('images/theocosma-mark.png') }}" alt="{{ $siteName }}" class="size-8 shrink-0 object-contain" />
+            @endif
             <span>{{ $siteName }}</span>
         </a>
 

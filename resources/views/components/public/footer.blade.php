@@ -6,7 +6,8 @@
 
 @php
     $footerItems = app(\App\Services\Navigation\MenuCacheService::class)->getTree('footer');
-    $siteName = $generalSettings->site_name ?: config('app.name', 'Company Profile');
+    $siteName = $generalSettings->site_name ?: config('app.name', 'Theocosma');
+    $siteTagline = $generalSettings->site_tagline ?: config('app.tagline', 'Yoursite under control');
     $socials = array_filter([
         'Instagram' => $socialSettings->instagram_url,
         'LinkedIn' => $socialSettings->linkedin_url,
@@ -21,11 +22,14 @@
     <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <div class="grid gap-8 md:grid-cols-3">
             <div class="space-y-3">
-                <p class="text-base font-semibold text-zinc-950">{{ $siteName }}</p>
+                <a href="{{ url('/') }}" class="inline-flex items-center gap-2.5 text-base font-semibold tracking-tight text-zinc-950">
+                    <img src="{{ asset('images/theocosma-mark.png') }}" alt="{{ $siteName }}" class="size-7 shrink-0 object-contain" />
+                    <span>{{ $siteName }}</span>
+                </a>
                 @if ($companySettings->business_description)
                     <p class="text-sm leading-relaxed text-zinc-600">{{ $companySettings->business_description }}</p>
-                @elseif ($generalSettings->site_tagline)
-                    <p class="text-sm leading-relaxed text-zinc-600">{{ $generalSettings->site_tagline }}</p>
+                @elseif ($siteTagline)
+                    <p class="text-sm leading-relaxed text-zinc-600">{{ $siteTagline }}</p>
                 @endif
             </div>
 

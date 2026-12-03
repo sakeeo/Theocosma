@@ -133,11 +133,18 @@
 >
     <div class="flex h-[56px] shrink-0 items-center justify-between border-b border-[#E4E4E7] px-4">
         <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5 text-[#09090B]">
-            <span class="flex size-7 items-center justify-center rounded-[8px] bg-[#18181B] text-[12px] font-semibold text-white">
-                CP
-            </span>
-            <span class="text-[14px] leading-[20px] font-semibold tracking-[-0.01em]">
-                {{ config('app.name', 'Company CMS') }}
+            <img
+                src="{{ asset('images/theocosma-mark.png') }}"
+                alt="{{ config('app.name', 'Theocosma') }}"
+                class="size-7 shrink-0 object-contain"
+            />
+            <span class="flex flex-col">
+                <span class="text-[14px] leading-[18px] font-semibold tracking-[-0.01em]">
+                    {{ config('app.name', 'Theocosma') }}
+                </span>
+                <span class="text-[10px] leading-[12px] font-normal text-[#71717A]">
+                    {{ config('app.tagline', 'Yoursite under control') }}
+                </span>
             </span>
         </a>
 

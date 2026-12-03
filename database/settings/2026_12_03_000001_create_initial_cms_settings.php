@@ -7,8 +7,8 @@ return new class extends SettingsMigration
     public function up(): void
     {
         // General settings
-        $this->migrator->add('general.site_name', 'Company Profile CMS');
-        $this->migrator->add('general.site_tagline', null);
+        $this->migrator->add('general.site_name', 'Theocosma');
+        $this->migrator->add('general.site_tagline', 'Yoursite under control');
         $this->migrator->add('general.logo_media_id', null);
         $this->migrator->add('general.logo_dark_media_id', null);
         $this->migrator->add('general.favicon_media_id', null);

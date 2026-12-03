@@ -115,7 +115,7 @@ class Post extends Model
         $generalSettings = app(GeneralSettings::class);
         $seoDefaults = app(SeoDefaultSettings::class);
 
-        $siteName = $generalSettings->site_name ?: (string) config('app.name', 'Company Profile');
+        $siteName = $generalSettings->site_name ?: (string) config('app.name', 'Theocosma');
         $suffix = $seoDefaults->default_meta_title_suffix !== null && $seoDefaults->default_meta_title_suffix !== ''
             ? $seoDefaults->default_meta_title_suffix
             : " — {$siteName}";

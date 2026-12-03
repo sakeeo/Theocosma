@@ -11,7 +11,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ $title }} — {{ config('app.name', 'Company CMS') }}</title>
+    <title>{{ $title }} — {{ config('app.name', 'Theocosma') }}</title>
+
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
+    <link rel="icon" type="image/png" href="{{ asset('images/theocosma-icon-dark.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
 
     @vite(['resources/css/admin.css', 'resources/js/admin/app.js'])
 </head>

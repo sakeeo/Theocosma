@@ -23,7 +23,7 @@ class StructuredDataService
     public function forPage(Page $page): array
     {
         $scripts = [];
-        $siteName = $this->generalSettings->site_name ?: (string) config('app.name', 'Company Profile');
+        $siteName = $this->generalSettings->site_name ?: (string) config('app.name', 'Theocosma');
         $baseUrl = url('/');
 
         if ($page->is_homepage) {
@@ -140,7 +140,7 @@ class StructuredDataService
      */
     public function forPost(Post $post): array
     {
-        $siteName = $this->generalSettings->site_name ?: (string) config('app.name', 'Company Profile');
+        $siteName = $this->generalSettings->site_name ?: (string) config('app.name', 'Theocosma');
         $baseUrl = url('/');
         $postUrl = route('public.blog.show', ['post' => $post->slug]);
 

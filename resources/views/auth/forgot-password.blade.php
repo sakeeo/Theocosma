@@ -1,6 +1,6 @@
 @extends('layouts.guest')
 
-@section('title', 'Forgot Password — ' . config('app.name', 'CMS Admin'))
+@section('title', 'Forgot Password — ' . config('app.name', 'Theocosma'))
 
 @section('content')
     <h1 class="mb-2 text-lg font-semibold text-slate-900">Forgot your password?</h1>

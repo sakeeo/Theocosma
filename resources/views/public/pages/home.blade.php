@@ -7,7 +7,7 @@
                 {{ app(\App\Settings\GeneralSettings::class)->site_name ?: config('app.name') }}
             </h1>
             <p class="mt-4 text-base text-zinc-600">
-                {{ app(\App\Settings\GeneralSettings::class)->site_tagline ?: 'Welcome to our company website.' }}
+                {{ app(\App\Settings\GeneralSettings::class)->site_tagline ?: config('app.tagline', 'Yoursite under control') }}
             </p>
         </section>
     @endif

@@ -39,16 +39,16 @@ class InitialContentSeeder extends Seeder
         }
 
         $generalSettings = app(GeneralSettings::class);
-        if ($generalSettings->site_name === '') {
-            $generalSettings->site_name = 'Acme Digital Solutions';
-            $generalSettings->site_tagline = 'Engineering reliable digital platforms for growing businesses.';
+        if ($generalSettings->site_name === '' || $generalSettings->site_name === 'Company Profile CMS') {
+            $generalSettings->site_name = 'Theocosma';
+            $generalSettings->site_tagline = 'Yoursite under control';
             $generalSettings->save();
         }
 
         $companySettings = app(CompanySettings::class);
         if (empty($companySettings->company_email)) {
-            $companySettings->company_legal_name = 'PT Acme Digital Solutions';
-            $companySettings->company_email = 'hello@company.test';
+            $companySettings->company_legal_name = 'Theocosma';
+            $companySettings->company_email = 'hello@theocosma.com';
             $companySettings->company_phone = '+62 21 5550 1234';
             $companySettings->company_address = 'Jl. Sudirman No. 10, Jakarta, Indonesia';
             $companySettings->operating_hours = 'Mon–Fri, 09:00–17:00 WIB';
@@ -83,6 +83,7 @@ class InitialContentSeeder extends Seeder
                         'primary_cta_url' => '#services',
                         'secondary_cta_label' => 'Contact Us',
                         'secondary_cta_url' => '#contact',
+                        'background_image_url' => 'https://images.pexels.com/photos/7845342/pexels-photo-7845342.jpeg',
                     ],
                 ],
                 [

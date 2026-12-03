@@ -10,7 +10,7 @@
     $generalSettings = app(\App\Settings\GeneralSettings::class);
     $companySettings = app(\App\Settings\CompanySettings::class);
     $socialSettings = app(\App\Settings\SocialSettings::class);
-    $siteName = $generalSettings->site_name ?: config('app.name', 'Company Profile');
+    $siteName = $generalSettings->site_name ?: config('app.name', 'Theocosma');
     $pageTitle = $title ? "{$title} — {$siteName}" : $siteName;
 @endphp
 
@@ -20,6 +20,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
+    <link rel="icon" type="image/png" href="{{ asset('images/theocosma-icon-dark.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
     @if ($seoModel !== null)
         {!! seo($seoModel->getDynamicSEOData()) !!}
     @else
