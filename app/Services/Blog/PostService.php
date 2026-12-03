@@ -3,11 +3,13 @@
 namespace App\Services\Blog;
 
 use App\Enums\ContentStatus;
+use App\Jobs\GenerateSitemapJob;
 use App\Models\MediaAsset;
 use App\Models\Post;
 use App\Models\User;
 use App\Services\Content\HtmlSanitizerService;
 use App\Services\Media\MediaUsageService;
+use App\Services\Seo\SitemapGeneratorService;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\DB;
 
@@ -106,6 +108,9 @@ class PostService
                 ->withProperties(['status' => $status->value])
                 ->log($isNew ? 'created' : 'updated');
 
+            app(SitemapGeneratorService::class)->forgetCache();
+            GenerateSitemapJob::dispatch();
+
             return $model;
         });
     }
@@ -120,6 +125,9 @@ class PostService
                 ->causedBy($actor)
                 ->performedOn($post)
                 ->log('deleted');
+
+            app(SitemapGeneratorService::class)->forgetCache();
+            GenerateSitemapJob::dispatch();
         });
     }
 }

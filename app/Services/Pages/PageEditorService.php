@@ -3,12 +3,14 @@
 namespace App\Services\Pages;
 
 use App\Enums\ContentStatus;
+use App\Jobs\GenerateSitemapJob;
 use App\Models\MediaAsset;
 use App\Models\Page;
 use App\Models\PageSection;
 use App\Models\User;
 use App\Services\Media\MediaUsageService;
 use App\Services\Navigation\MenuCacheService;
+use App\Services\Seo\SitemapGeneratorService;
 use App\Support\PageSectionRegistry;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Carbon;
@@ -104,6 +106,8 @@ class PageEditorService
                 ->log($isNew ? 'created' : 'updated');
 
             $this->menuCacheService->flush();
+            app(SitemapGeneratorService::class)->forgetCache();
+            GenerateSitemapJob::dispatch();
 
             return $model->fresh(['sections']) ?? $model;
         });
@@ -135,6 +139,8 @@ class PageEditorService
                 ->log('deleted');
 
             $this->menuCacheService->flush();
+            app(SitemapGeneratorService::class)->forgetCache();
+            GenerateSitemapJob::dispatch();
         });
     }
 

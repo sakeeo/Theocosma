@@ -3,10 +3,14 @@
 use App\Http\Controllers\Public\BlogController;
 use App\Http\Controllers\Public\ContactController;
 use App\Http\Controllers\Public\PageController;
+use App\Http\Controllers\Public\SitemapController;
 use Illuminate\Support\Facades\Route;
 use Spatie\Honeypot\ProtectAgainstSpam;
 
 Route::get('/', [PageController::class, 'home'])->name('public.home');
+
+Route::get('/sitemap.xml', [SitemapController::class, 'sitemap'])->name('public.sitemap');
+Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('public.robots');
 
 Route::post('/contact/submit', [ContactController::class, 'submit'])
     ->middleware([ProtectAgainstSpam::class, 'throttle:contact-form'])
