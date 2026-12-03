@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\MenuController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\PostController;
+use App\Http\Controllers\Admin\RedirectController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\UserController;
@@ -32,6 +33,8 @@ Route::delete('media/{mediaAsset}', [MediaController::class, 'destroy'])->name('
 Route::get('menus', [MenuController::class, 'index'])->name('menus.index');
 Route::get('menus/{menu}/edit', [MenuController::class, 'edit'])->name('menus.edit');
 Route::put('menus/{menu}', [MenuController::class, 'update'])->name('menus.update');
+
+Route::resource('redirects', RedirectController::class)->except(['show']);
 
 Route::get('contact-submissions', [ContactSubmissionController::class, 'index'])->name('contacts.index');
 Route::get('contact-submissions/{submission}', [ContactSubmissionController::class, 'show'])->name('contacts.show');
