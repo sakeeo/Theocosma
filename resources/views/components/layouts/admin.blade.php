@@ -1,7 +1,7 @@
 @props([
     'title' => 'Dashboard',
     'breadcrumbs' => [],
-    'unreadContactsCount' => 0,
+    'unreadContactsCount' => null,
 ])
 
 <!DOCTYPE html>

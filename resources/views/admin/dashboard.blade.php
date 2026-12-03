@@ -109,6 +109,24 @@
                     <p class="py-6 text-center text-[13px] leading-[20px] text-[#71717A]">
                         No articles published yet.
                     </p>
+                @else
+                    <ul class="divide-y divide-[#F4F4F5]">
+                        @foreach ($recentPosts as $post)
+                            <li class="flex items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0">
+                                <div class="min-w-0">
+                                    <a href="{{ route('admin.posts.edit', $post) }}" class="block truncate text-[13px] font-medium text-[#09090B] hover:text-[#4F46E5]">
+                                        {{ $post->title }}
+                                    </a>
+                                    <p class="mt-0.5 truncate text-[12px] text-[#71717A]">
+                                        {{ $post->category?->name ?? 'Uncategorized' }} &middot; {{ $post->author?->name ?? 'Unknown' }}
+                                    </p>
+                                </div>
+                                <span class="shrink-0 rounded px-2 py-0.5 text-[11px] font-medium {{ $post->status === \App\Enums\ContentStatus::Published ? 'bg-emerald-50 text-emerald-700' : 'bg-zinc-100 text-zinc-600' }}">
+                                    {{ ucfirst($post->status->value) }}
+                                </span>
+                            </li>
+                        @endforeach
+                    </ul>
                 @endif
             </div>
         </section>
@@ -131,6 +149,26 @@
                         <p class="py-6 text-center text-[13px] leading-[20px] text-[#71717A]">
                             No contact messages yet.
                         </p>
+                    @else
+                        <ul class="divide-y divide-[#F4F4F5]">
+                            @foreach ($recentContacts as $contact)
+                                <li class="py-2.5 first:pt-0 last:pb-0">
+                                    <a href="{{ route('admin.contacts.show', $contact) }}" class="block group">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span class="truncate text-[13px] font-medium text-[#09090B] group-hover:text-[#4F46E5]">
+                                                {{ $contact->subject }}
+                                            </span>
+                                            <span class="shrink-0 rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase {{ $contact->status === \App\Enums\SubmissionStatus::New ? 'bg-indigo-50 text-indigo-700' : 'bg-zinc-100 text-zinc-600' }}">
+                                                {{ $contact->status->value }}
+                                            </span>
+                                        </div>
+                                        <p class="mt-0.5 truncate text-[12px] text-[#71717A]">
+                                            {{ $contact->name }} &middot; {{ $contact->created_at?->diffForHumans() }}
+                                        </p>
+                                    </a>
+                                </li>
+                            @endforeach
+                        </ul>
                     @endif
                 </div>
             </section>

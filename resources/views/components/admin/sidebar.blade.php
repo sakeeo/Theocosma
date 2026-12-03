@@ -1,9 +1,17 @@
 @props([
-    'unreadContactsCount' => 0,
+    'unreadContactsCount' => null,
 ])
 
 @php
     $user = auth()->user();
+
+    if ($unreadContactsCount === null && $user !== null && $user->can('contacts.manage') && \Illuminate\Support\Facades\Schema::hasTable('contact_submissions')) {
+        $unreadContactsCount = \App\Models\ContactSubmission::query()
+            ->where('status', \App\Enums\SubmissionStatus::New)
+            ->count();
+    }
+
+    $unreadContactsCount = (int) ($unreadContactsCount ?? 0);
 
     $groups = [
         [
