@@ -10,6 +10,15 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Spatie\EloquentSortable\Sortable;
 use Spatie\EloquentSortable\SortableTrait;
 
+/**
+ * @property int $id
+ * @property int $page_id
+ * @property string $type
+ * @property string|null $title
+ * @property array<string, mixed> $content
+ * @property int $sort_order
+ * @property bool $is_active
+ */
 class PageSection extends Model implements Sortable
 {
     /** @use HasFactory<PageSectionFactory> */
