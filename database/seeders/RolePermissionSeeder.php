@@ -73,7 +73,6 @@ class RolePermissionSeeder extends Seeder
             'seo.manage_technical',
             'settings.manage',
             'contacts.manage',
-            'activity_logs.view',
         ]);
 
         $editor->syncPermissions([

@@ -93,7 +93,7 @@ class AdminShellTest extends TestCase
         $response->assertSee('data-sidebar-group="system"', false);
         $response->assertSee('Users');
         $response->assertSee('Website Settings');
-        $response->assertSee('Activity Logs');
+        $response->assertDontSee('Activity Logs');
         $response->assertDontSee('Roles &amp; Permissions', false);
     }
 }
