@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\ActivityLogController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MediaController;
+use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\SettingsController;
@@ -13,6 +14,9 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [DashboardController::class, 'index'])
     ->middleware('can:dashboard.view')
     ->name('dashboard');
+
+Route::resource('pages', PageController::class)->except(['show']);
+Route::post('pages/{page}/preview-link', [PageController::class, 'previewLink'])->name('pages.preview-link');
 
 Route::resource('categories', CategoryController::class)->except(['show']);
 Route::resource('posts', PostController::class)->except(['show']);
