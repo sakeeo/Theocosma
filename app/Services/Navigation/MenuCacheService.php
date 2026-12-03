@@ -13,6 +13,29 @@ class MenuCacheService
 {
     public const string CACHE_KEY_PREFIX = 'cms.menu.';
 
+    /** @var list<string> */
+    private const array REQUIRED_NODE_KEYS = [
+        'id',
+        'menu_id',
+        'parent_id',
+        'page_id',
+        'label',
+        'url',
+        'target',
+        'sort_order',
+        'is_active',
+        'page',
+        'children',
+    ];
+
+    /** @var list<string> */
+    private const array REQUIRED_PAGE_KEYS = [
+        'id',
+        'slug',
+        'is_homepage',
+        'status',
+    ];
+
     /**
      * @return Collection<int, MenuItem>
      */
@@ -21,11 +44,12 @@ class MenuCacheService
         $key = self::CACHE_KEY_PREFIX.$location;
         $cached = Cache::get($key);
 
-        if (! is_array($cached)) {
+        if (! $this->isValidTreePayload($cached)) {
             $cached = $this->buildTreeArray($location);
             Cache::forever($key, $cached);
         }
 
+        /** @var array<int, array<string, mixed>> $cached */
         return $this->hydrateTree($cached);
     }
 
@@ -158,5 +182,42 @@ class MenuCacheService
 
             return $item;
         })->values();
+    }
+
+    private function isValidTreePayload(mixed $payload): bool
+    {
+        if (! is_array($payload)) {
+            return false;
+        }
+
+        foreach ($payload as $node) {
+            if (! is_array($node)) {
+                return false;
+            }
+
+            foreach (self::REQUIRED_NODE_KEYS as $requiredKey) {
+                if (! array_key_exists($requiredKey, $node)) {
+                    return false;
+                }
+            }
+
+            if ($node['page'] !== null) {
+                if (! is_array($node['page'])) {
+                    return false;
+                }
+
+                foreach (self::REQUIRED_PAGE_KEYS as $requiredPageKey) {
+                    if (! array_key_exists($requiredPageKey, $node['page'])) {
+                        return false;
+                    }
+                }
+            }
+
+            if (! $this->isValidTreePayload($node['children'])) {
+                return false;
+            }
+        }
+
+        return true;
     }
 }

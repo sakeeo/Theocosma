@@ -224,4 +224,37 @@ class NavigationMenuTest extends TestCase
         $this->assertSame('/about', $second[0]->resolvedUrl());
         $this->assertSame('About Us', $second[0]->label);
     }
+
+    public function test_stale_legacy_menu_cache_payload_is_rebuilt_automatically(): void
+    {
+        $page = Page::factory()->published()->create(['title' => 'About', 'slug' => 'about']);
+        $menu = Menu::query()->create(['name' => 'Header', 'location' => 'header']);
+        $menu->items()->create([
+            'label' => 'About Us',
+            'page_id' => $page->id,
+            'target' => MenuTarget::Self->value,
+            'sort_order' => 1,
+            'is_active' => true,
+        ]);
+
+        Cache::forever('cms.menu.header', [
+            [
+                'id' => 1,
+                'label' => 'Home',
+                'url' => '/',
+                'target' => '_self',
+                'children' => [],
+            ],
+        ]);
+
+        $tree = app(MenuCacheService::class)->getTree('header');
+
+        $this->assertCount(1, $tree);
+        $this->assertSame('About Us', $tree[0]->label);
+        $this->assertSame('/about', $tree[0]->resolvedUrl());
+
+        $cached = Cache::get('cms.menu.header');
+        $this->assertIsArray($cached);
+        $this->assertArrayHasKey('menu_id', $cached[0]);
+    }
 }

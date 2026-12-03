@@ -38,6 +38,7 @@ class PageSectionRegistry
                     'secondary_cta_label' => '',
                     'secondary_cta_url' => '',
                     'background_media_id' => null,
+                    'background_image_url' => '',
                 ],
             ],
             'about' => [
@@ -208,6 +209,7 @@ class PageSectionRegistry
                 "{$prefix}.secondary_cta_label" => ['nullable', 'string', 'max:100'],
                 "{$prefix}.secondary_cta_url" => ['nullable', 'string', 'max:500'],
                 "{$prefix}.background_media_id" => ['nullable', 'integer', 'exists:media_assets,id'],
+                "{$prefix}.background_image_url" => ['nullable', 'url:http,https', 'max:1000'],
             ],
             'about' => [
                 "{$prefix}.eyebrow" => ['nullable', 'string', 'max:100'],
