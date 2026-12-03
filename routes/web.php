@@ -1,10 +1,16 @@
 <?php
 
 use App\Http\Controllers\Public\BlogController;
+use App\Http\Controllers\Public\ContactController;
 use App\Http\Controllers\Public\PageController;
 use Illuminate\Support\Facades\Route;
+use Spatie\Honeypot\ProtectAgainstSpam;
 
 Route::get('/', [PageController::class, 'home'])->name('public.home');
+
+Route::post('/contact/submit', [ContactController::class, 'submit'])
+    ->middleware([ProtectAgainstSpam::class, 'throttle:contact-form'])
+    ->name('public.contact.submit');
 
 Route::get('/preview/pages/{page}', [PageController::class, 'preview'])
     ->middleware('signed')
