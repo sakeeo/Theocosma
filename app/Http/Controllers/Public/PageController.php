@@ -21,7 +21,7 @@ class PageController extends Controller
         $page = Page::query()
             ->published()
             ->homepage()
-            ->with('activeSections')
+            ->with(['activeSections', 'seo'])
             ->first();
 
         if ($page === null) {
@@ -41,7 +41,7 @@ class PageController extends Controller
         $page = Page::query()
             ->published()
             ->where('slug', $slug)
-            ->with('activeSections')
+            ->with(['activeSections', 'seo'])
             ->firstOrFail();
 
         return $this->renderPage($page);
@@ -49,7 +49,7 @@ class PageController extends Controller
 
     public function preview(Page $page): View
     {
-        $page->load('activeSections');
+        $page->load(['activeSections', 'seo']);
 
         return $this->renderPage($page, isPreview: true);
     }

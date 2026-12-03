@@ -72,7 +72,7 @@ class BlogController extends Controller
             abort(404);
         }
 
-        $post->load(['category:id,name,slug', 'author:id,name', 'featuredMedia.media']);
+        $post->load(['category:id,name,slug', 'author:id,name', 'featuredMedia.media', 'seo']);
 
         $relatedPosts = Post::query()
             ->published()

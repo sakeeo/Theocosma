@@ -3,6 +3,7 @@
 namespace App\Services\Blog;
 
 use App\Enums\ContentStatus;
+use App\Models\MediaAsset;
 use App\Models\Post;
 use App\Models\User;
 use App\Services\Content\HtmlSanitizerService;
@@ -68,8 +69,35 @@ class PostService
 
             $model->save();
 
+            $seoOgMediaId = null;
+            if (array_key_exists('seo', $data) && is_array($data['seo'])) {
+                $seoData = $data['seo'];
+                $seoOgMediaId = isset($seoData['og_media_id']) && $seoData['og_media_id'] !== '' && is_numeric($seoData['og_media_id'])
+                    ? (int) $seoData['og_media_id']
+                    : null;
+
+                $ogImageUrl = null;
+                if ($seoOgMediaId !== null) {
+                    $asset = MediaAsset::query()->with('media')->find($seoOgMediaId);
+                    $ogImageUrl = $asset?->url('og') ?: null;
+                }
+
+                $model->seo()->updateOrCreate(
+                    [],
+                    [
+                        'title' => isset($seoData['title']) && trim((string) $seoData['title']) !== '' ? trim((string) $seoData['title']) : null,
+                        'description' => isset($seoData['description']) && trim((string) $seoData['description']) !== '' ? trim((string) $seoData['description']) : null,
+                        'canonical_url' => isset($seoData['canonical_url']) && trim((string) $seoData['canonical_url']) !== '' ? trim((string) $seoData['canonical_url']) : null,
+                        'robots' => isset($seoData['robots']) && trim((string) $seoData['robots']) !== '' ? trim((string) $seoData['robots']) : null,
+                        'og_media_id' => $seoOgMediaId,
+                        'image' => $ogImageUrl,
+                    ]
+                );
+            }
+
             $this->mediaUsageService->sync(Post::class, $model->id, [
                 'featured_media_id' => $featuredMediaId,
+                'seo_og_media_id' => $seoOgMediaId,
             ]);
 
             activity('posts')

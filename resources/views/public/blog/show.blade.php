@@ -1,4 +1,4 @@
-<x-layouts.public :title="$post->title" :description="$post->excerpt">
+<x-layouts.public :title="$post->title" :description="$post->excerpt" :seoModel="$post" :jsonLdScripts="$jsonLdScripts ?? []">
     <x-public.breadcrumbs :items="array_values(array_filter([
         ['label' => 'Home', 'url' => route('public.home')],
         ['label' => 'Blog', 'url' => route('public.blog.index')],

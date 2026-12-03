@@ -3,6 +3,7 @@
 namespace App\Services\Pages;
 
 use App\Enums\ContentStatus;
+use App\Models\MediaAsset;
 use App\Models\Page;
 use App\Models\PageSection;
 use App\Models\User;
@@ -89,6 +90,10 @@ class PageEditorService
                 $this->syncSections($model, $data['sections']);
             }
 
+            if (array_key_exists('seo', $data) && is_array($data['seo'])) {
+                $this->syncSeo($model, $data['seo']);
+            }
+
             activity('pages')
                 ->causedBy($actor)
                 ->performedOn($model)
@@ -120,6 +125,7 @@ class PageEditorService
             foreach ($sectionIds as $sectionId) {
                 $this->mediaUsageService->clear(PageSection::class, (int) $sectionId);
             }
+            $this->mediaUsageService->clear(Page::class, $page->id);
 
             $page->delete();
 
@@ -207,5 +213,37 @@ class PageEditorService
                 $existingSection->delete();
             }
         }
+    }
+
+    /**
+     * @param  array<string, mixed>  $seoData
+     */
+    private function syncSeo(Page $page, array $seoData): void
+    {
+        $ogMediaId = isset($seoData['og_media_id']) && $seoData['og_media_id'] !== '' && is_numeric($seoData['og_media_id'])
+            ? (int) $seoData['og_media_id']
+            : null;
+
+        $ogImageUrl = null;
+        if ($ogMediaId !== null) {
+            $asset = MediaAsset::query()->with('media')->find($ogMediaId);
+            $ogImageUrl = $asset?->url('og') ?: null;
+        }
+
+        $page->seo()->updateOrCreate(
+            [],
+            [
+                'title' => isset($seoData['title']) && trim((string) $seoData['title']) !== '' ? trim((string) $seoData['title']) : null,
+                'description' => isset($seoData['description']) && trim((string) $seoData['description']) !== '' ? trim((string) $seoData['description']) : null,
+                'canonical_url' => isset($seoData['canonical_url']) && trim((string) $seoData['canonical_url']) !== '' ? trim((string) $seoData['canonical_url']) : null,
+                'robots' => isset($seoData['robots']) && trim((string) $seoData['robots']) !== '' ? trim((string) $seoData['robots']) : null,
+                'og_media_id' => $ogMediaId,
+                'image' => $ogImageUrl,
+            ]
+        );
+
+        $this->mediaUsageService->sync(Page::class, $page->id, [
+            'seo_og_media_id' => $ogMediaId,
+        ]);
     }
 }

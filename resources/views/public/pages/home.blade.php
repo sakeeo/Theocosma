@@ -1,4 +1,4 @@
-<x-layouts.public :title="$page?->title" :isPreview="$isPreview ?? false">
+<x-layouts.public :title="$page?->title" :seoModel="$page" :jsonLdScripts="$jsonLdScripts ?? []" :isPreview="$isPreview ?? false">
     @if ($page !== null && count($resolvedSections) > 0)
         @include('public.pages._sections')
     @else

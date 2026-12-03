@@ -76,6 +76,8 @@
                     </button>
                 </div>
             </div>
+
+            <x-admin.seo-panel :model="$post" />
         </div>
     </form>
 </x-layouts.admin>

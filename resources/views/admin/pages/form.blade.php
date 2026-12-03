@@ -165,6 +165,8 @@
                     </button>
                 </div>
             </div>
+
+            <x-admin.seo-panel :model="$page" />
         </div>
 
         {{-- Section Picker Modal --}}
