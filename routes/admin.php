@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\ActivityLogController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MediaController;
+use App\Http\Controllers\Admin\MenuController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\RoleController;
@@ -26,6 +27,10 @@ Route::get('media/picker', [MediaController::class, 'picker'])->name('media.pick
 Route::post('media', [MediaController::class, 'store'])->name('media.store');
 Route::patch('media/{mediaAsset}', [MediaController::class, 'update'])->name('media.update');
 Route::delete('media/{mediaAsset}', [MediaController::class, 'destroy'])->name('media.destroy');
+
+Route::get('menus', [MenuController::class, 'index'])->name('menus.index');
+Route::get('menus/{menu}/edit', [MenuController::class, 'edit'])->name('menus.edit');
+Route::put('menus/{menu}', [MenuController::class, 'update'])->name('menus.update');
 
 Route::resource('users', UserController::class)->except(['show']);
 

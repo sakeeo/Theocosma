@@ -7,6 +7,7 @@ use App\Models\Page;
 use App\Models\PageSection;
 use App\Models\User;
 use App\Services\Media\MediaUsageService;
+use App\Services\Navigation\MenuCacheService;
 use App\Support\PageSectionRegistry;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Carbon;
@@ -19,6 +20,7 @@ class PageEditorService
     public function __construct(
         private readonly PageSectionRegistry $registry,
         private readonly MediaUsageService $mediaUsageService,
+        private readonly MenuCacheService $menuCacheService,
     ) {}
 
     /**
@@ -96,6 +98,8 @@ class PageEditorService
                 ])
                 ->log($isNew ? 'created' : 'updated');
 
+            $this->menuCacheService->flush();
+
             return $model->fresh(['sections']) ?? $model;
         });
     }
@@ -123,6 +127,8 @@ class PageEditorService
                 ->causedBy($actor)
                 ->performedOn($page)
                 ->log('deleted');
+
+            $this->menuCacheService->flush();
         });
     }
 

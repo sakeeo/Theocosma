@@ -34,4 +34,21 @@ class PageFactory extends Factory
             'updated_by' => null,
         ];
     }
+
+    public function published(): static
+    {
+        return $this->state(fn (): array => [
+            'status' => ContentStatus::Published,
+            'published_at' => now()->subMinute(),
+        ]);
+    }
+
+    public function homepage(): static
+    {
+        return $this->state(fn (): array => [
+            'is_homepage' => true,
+            'status' => ContentStatus::Published,
+            'published_at' => now()->subMinute(),
+        ]);
+    }
 }
