@@ -14,7 +14,7 @@ Built with Laravel 13, Tailwind CSS v4, Alpine.js v3, and open-source Spatie pac
   <img src="https://img.shields.io/badge/Alpine.js-v3-8BC0D0?style=flat-square&logo=alpinedotjs&logoColor=white" alt="Alpine.js v3" />
   <img src="https://img.shields.io/badge/Tests-100_Passed-10B981?style=flat-square&logo=pestphp&logoColor=white" alt="100 Tests Passed" />
   <img src="https://img.shields.io/badge/PHPStan-0_Errors-4F46E5?style=flat-square" alt="PHPStan 0 Errors" />
-  <img src="https://img.shields.io/badge/License-MIT-18181B?style=flat-square" alt="MIT License" />
+  <img src="https://img.shields.io/badge/License-Apache_2.0-18181B?style=flat-square" alt="Apache 2.0 License" />
 </p>
 
 <p>

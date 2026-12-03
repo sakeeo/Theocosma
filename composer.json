@@ -4,7 +4,7 @@
     "type": "project",
     "description": "Theocosma — Yoursite under control. Production-ready Laravel CMS.",
     "keywords": ["laravel", "framework"],
-    "license": "MIT",
+    "license": "Apache-2.0",
     "require": {
         "php": "^8.3",
         "enshrined/svg-sanitize": "^1.1",
