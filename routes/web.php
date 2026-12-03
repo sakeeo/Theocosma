@@ -1,12 +1,19 @@
 <?php
 
-use App\Models\Page;
+use App\Http\Controllers\Public\BlogController;
+use App\Http\Controllers\Public\PageController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [PageController::class, 'home'])->name('public.home');
 
-Route::get('/preview/pages/{page}', function (Page $page) {
-    return response($page->title, 200);
-})->middleware('signed')->name('public.pages.preview');
+Route::get('/preview/pages/{page}', [PageController::class, 'preview'])
+    ->middleware('signed')
+    ->name('public.pages.preview');
+
+Route::get('/blog', [BlogController::class, 'index'])->name('public.blog.index');
+Route::get('/blog/category/{category:slug}', [BlogController::class, 'category'])->name('public.blog.category');
+Route::get('/blog/{post:slug}', [BlogController::class, 'show'])->name('public.blog.show');
+
+Route::get('/{slug}', [PageController::class, 'show'])
+    ->where('slug', '^(?!(?:admin|login|logout|register|forgot-password|reset-password|blog|preview|up|api|storage)$)[a-z0-9]+(?:-[a-z0-9]+)*$')
+    ->name('public.pages.show');
