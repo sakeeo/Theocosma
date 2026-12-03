@@ -1,11 +1,12 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\UserController;
-use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn (): Response => response('Admin Dashboard', 200))
+Route::get('/', [DashboardController::class, 'index'])
+    ->middleware('can:dashboard.view')
     ->name('dashboard');
 
 Route::resource('users', UserController::class)->except(['show']);
