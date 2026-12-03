@@ -1,11 +1,11 @@
 <div align="center">
 
-<img src="assets/theocosma-logo.png" alt="Theocosma — Yoursite under control" width="320" />
+<img src="assets/theocosma-logo.png" alt="Theocosma: Yoursite under control" width="320" />
 
 # Theocosma
 
-**Yoursite under control** — Production-ready Company Profile Website & Custom Editorial Admin CMS  
-Built with Laravel 13, Tailwind CSS v4, Alpine.js v3, and open-source Spatie packages — **zero Filament, zero N+1 queries, 100% tested.**
+**Yoursite under control.** Production-ready Company Profile Website & Custom Editorial Admin CMS.  
+Built with Laravel 13, Tailwind CSS v4, Alpine.js v3, and open-source Spatie packages. **Zero Filament, zero N+1 queries, 100% tested.**
 
 <p>
   <img src="https://img.shields.io/badge/Laravel-13-FF2D20?style=flat-square&logo=laravel&logoColor=white" alt="Laravel 13" />
