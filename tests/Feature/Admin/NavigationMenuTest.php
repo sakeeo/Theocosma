@@ -195,4 +195,33 @@ class NavigationMenuTest extends TestCase
         $this->actingAs($editor)->get(route('admin.menus.edit', $menu))->assertForbidden();
         $this->actingAs($editor)->put(route('admin.menus.update', $menu), ['items' => []])->assertForbidden();
     }
+
+    public function test_menu_cache_works_with_database_store_and_serializable_classes_disabled(): void
+    {
+        config()->set('cache.default', 'database');
+        config()->set('cache.serializable_classes', false);
+        Cache::setDefaultDriver('database');
+
+        $page = Page::factory()->published()->create(['title' => 'About', 'slug' => 'about']);
+        $menu = Menu::query()->create(['name' => 'Header', 'location' => 'header']);
+        $menu->items()->create([
+            'label' => 'About Us',
+            'page_id' => $page->id,
+            'target' => MenuTarget::Self->value,
+            'sort_order' => 1,
+            'is_active' => true,
+        ]);
+
+        $service = app(MenuCacheService::class);
+        $service->flush('header');
+
+        // First call populates database cache; second call unserializes from database cache
+        $first = $service->getTree('header');
+        $second = $service->getTree('header');
+
+        $this->assertCount(1, $first);
+        $this->assertCount(1, $second);
+        $this->assertSame('/about', $second[0]->resolvedUrl());
+        $this->assertSame('About Us', $second[0]->label);
+    }
 }
