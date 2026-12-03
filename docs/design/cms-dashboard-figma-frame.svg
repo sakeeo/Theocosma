@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" fill="none">
+  <defs>
+    <style>
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .mono { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; }
+    </style>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1440" height="900" fill="#FAFAFA" />
+
+  <!-- Sidebar (240px) -->
+  <g id="Sidebar">
+    <rect x="0" y="0" width="240" height="900" fill="#FFFFFF" />
+    <line x1="240" y1="0" x2="240" y2="900" stroke="#E4E4E7" stroke-width="1" />
+
+    <!-- Brand -->
+    <rect x="16" y="16" width="32" height="32" rx="8" fill="#18181B" />
+    <text x="32" y="37" fill="#FFFFFF" font-size="15" font-weight="700" text-anchor="middle">C</text>
+    <text x="58" y="30" fill="#09090B" font-size="14" font-weight="600">CompanyCMS</text>
+    <text x="58" y="45" fill="#71717A" font-size="11">Production · v1.0</text>
+    <line x1="16" y1="64" x2="224" y2="64" stroke="#E4E4E7" stroke-width="1" />
+
+    <!-- Overview -->
+    <text x="20" y="90" fill="#71717A" font-size="11" font-weight="600" letter-spacing="0.8">OVERVIEW</text>
+    <rect x="12" y="100" width="216" height="36" rx="8" fill="#F4F4F5" stroke="#E4E4E7" />
+    <circle cx="28" cy="118" r="3.5" fill="#18181B" />
+    <text x="42" y="122" fill="#09090B" font-size="13" font-weight="600">Dashboard</text>
+
+    <!-- Content -->
+    <text x="20" y="164" fill="#71717A" font-size="11" font-weight="600" letter-spacing="0.8">CONTENT</text>
+    <g fill="#52525B" font-size="13" font-weight="500">
+      <circle cx="28" cy="188" r="3" fill="#A1A1AA" />
+      <text x="42" y="192">Pages</text>
+      <text x="216" y="192" fill="#71717A" font-size="12" text-anchor="end">14</text>
+
+      <circle cx="28" cy="224" r="3" fill="#A1A1AA" />
+      <text x="42" y="228">Blog Posts</text>
+      <text x="216" y="228" fill="#71717A" font-size="12" text-anchor="end">38</text>
+
+      <circle cx="28" cy="260" r="3" fill="#A1A1AA" />
+      <text x="42" y="264">Categories</text>
+
+      <circle cx="28" cy="296" r="3" fill="#A1A1AA" />
+      <text x="42" y="300">Media Library</text>
+    </g>
+
+    <!-- Website -->
+    <text x="20" y="342" fill="#71717A" font-size="11" font-weight="600" letter-spacing="0.8">WEBSITE</text>
+    <g fill="#52525B" font-size="13" font-weight="500">
+      <circle cx="28" cy="366" r="3" fill="#A1A1AA" />
+      <text x="42" y="370">Navigation Menus</text>
+
+      <circle cx="28" cy="402" r="3" fill="#A1A1AA" />
+      <text x="42" y="406">URL Redirects</text>
+
+      <circle cx="28" cy="438" r="3" fill="#A1A1AA" />
+      <text x="42" y="442">Contact Submissions</text>
+      <rect x="196" y="428" width="24" height="20" rx="10" fill="#4F46E5" />
+      <text x="208" y="442" fill="#FFFFFF" font-size="11" font-weight="600" text-anchor="middle">4</text>
+    </g>
+
+    <!-- System -->
+    <text x="20" y="486" fill="#71717A" font-size="11" font-weight="600" letter-spacing="0.8">SYSTEM</text>
+    <g fill="#52525B" font-size="13" font-weight="500">
+      <circle cx="28" cy="510" r="3" fill="#A1A1AA" />
+      <text x="42" y="514">Users</text>
+      <circle cx="28" cy="546" r="3" fill="#A1A1AA" />
+      <text x="42" y="550">Roles &amp; Permissions</text>
+      <circle cx="28" cy="582" r="3" fill="#A1A1AA" />
+      <text x="42" y="586">Website Settings</text>
+      <circle cx="28" cy="618" r="3" fill="#A1A1AA" />
+      <text x="42" y="622">Activity Logs</text>
+    </g>
+  </g>
+
+  <!-- Topbar (56px) -->
+  <g id="Topbar">
+    <rect x="240" y="0" width="1200" height="56" fill="#FFFFFF" />
+    <line x1="240" y1="56" x2="1440" y2="56" stroke="#E4E4E7" stroke-width="1" />
+    <text x="272" y="33" fill="#71717A" font-size="13">Overview  /</text>
+    <text x="348" y="33" fill="#09090B" font-size="13" font-weight="600">Dashboard</text>
+
+    <!-- Search Cmd+K -->
+    <rect x="1080" y="12" width="240" height="32" rx="8" fill="#F4F4F5" stroke="#E4E4E7" />
+    <text x="1096" y="32" fill="#71717A" font-size="12">Cari halaman, post, media...</text>
+    <rect x="1282" y="18" width="28" height="20" rx="5" fill="#FFFFFF" stroke="#E4E4E7" />
+    <text x="1296" y="32" fill="#52525B" font-size="11" class="mono" text-anchor="middle">⌘K</text>
+
+    <!-- User Avatar -->
+    <circle cx="1392" cy="28" r="16" fill="#F4F4F5" stroke="#E4E4E7" />
+    <text x="1392" y="32" fill="#09090B" font-size="12" font-weight="600" text-anchor="middle">ML</text>
+  </g>
+
+  <!-- Page Header & Quick Actions -->
+  <g id="PageHeader">
+    <text x="272" y="102" fill="#09090B" font-size="22" font-weight="600">Dashboard</text>
+    <text x="272" y="122" fill="#71717A" font-size="13">Ringkasan metrik konten company profile dan pintasan kerja cepat.</text>
+
+    <rect x="936" y="84" width="126" height="36" rx="8" fill="#FFFFFF" stroke="#E4E4E7" />
+    <text x="999" y="106" fill="#09090B" font-size="12.5" font-weight="500" text-anchor="middle">↗ Lihat Website</text>
+
+    <rect x="1072" y="84" width="114" height="36" rx="8" fill="#FFFFFF" stroke="#E4E4E7" />
+    <text x="1129" y="106" fill="#09090B" font-size="12.5" font-weight="500" text-anchor="middle">↑ Media</text>
+
+    <rect x="1196" y="84" width="104" height="36" rx="8" fill="#FFFFFF" stroke="#E4E4E7" />
+    <text x="1248" y="106" fill="#09090B" font-size="12.5" font-weight="500" text-anchor="middle">+ Artikel</text>
+
+    <rect x="1310" y="84" width="102" height="36" rx="8" fill="#18181B" />
+    <text x="1361" y="106" fill="#FFFFFF" font-size="12.5" font-weight="500" text-anchor="middle">+ Halaman</text>
+  </g>
+
+  <!-- KPI Cards (4 Columns) -->
+  <g id="KPICards">
+    <!-- Card 1 -->
+    <rect x="272" y="148" width="270" height="114" rx="10" fill="#FFFFFF" stroke="#E4E4E7" />
+    <text x="292" y="176" fill="#52525B" font-size="12.5" font-weight="500">Total Halaman</text>
+    <text x="292" y="214" fill="#09090B" font-size="30" font-weight="600">14</text>
+    <rect x="292" y="228" width="88" height="22" rx="11" fill="#ECFDF5" />
+    <text x="336" y="243" fill="#047857" font-size="11.5" font-weight="500" text-anchor="middle">11 Published</text>
+    <text x="392" y="243" fill="#71717A" font-size="11.5">3 Draft</text>
+
+    <!-- Card 2 -->
+    <rect x="562" y="148" width="270" height="114" rx="10" fill="#FFFFFF" stroke="#E4E4E7" />
+    <text x="582" y="176" fill="#52525B" font-size="12.5" font-weight="500">Artikel Blog</text>
+    <text x="582" y="214" fill="#09090B" font-size="30" font-weight="600">38</text>
+    <rect x="582" y="228" width="88" height="22" rx="11" fill="#ECFDF5" />
+    <text x="626" y="243" fill="#047857" font-size="11.5" font-weight="500" text-anchor="middle">32 Published</text>
+    <text x="682" y="243" fill="#71717A" font-size="11.5">6 Draft</text>
+
+    <!-- Card 3 -->
+    <rect x="852" y="148" width="270" height="114" rx="10" fill="#FFFFFF" stroke="#E4E4E7" />
+    <text x="872" y="176" fill="#52525B" font-size="12.5" font-weight="500">Pesan Kontak Baru</text>
+    <text x="872" y="214" fill="#09090B" font-size="30" font-weight="600">4</text>
+    <rect x="872" y="228" width="66" height="22" rx="11" fill="#EEF2FF" />
+    <text x="905" y="243" fill="#4338CA" font-size="11.5" font-weight="500" text-anchor="middle">Unread</text>
+    <text x="948" y="243" fill="#71717A" font-size="11.5">28 total masuk</text>
+
+    <!-- Card 4 -->
+    <rect x="1142" y="148" width="270" height="114" rx="10" fill="#FFFFFF" stroke="#E4E4E7" />
+    <text x="1162" y="176" fill="#52525B" font-size="12.5" font-weight="500">Media Library Vault</text>
+    <text x="1162" y="214" fill="#09090B" font-size="30" font-weight="600">186</text>
+    <text x="1162" y="243" fill="#71717A" font-size="11.5">94% WebP Optimized · 412 MB</text>
+  </g>
+
+  <!-- Main Content Panels (Recent Posts + Contact Submissions) -->
+  <g id="RecentPosts">
+    <rect x="272" y="286" width="660" height="430" rx="10" fill="#FFFFFF" stroke="#E4E4E7" />
+    <text x="296" y="318" fill="#09090B" font-size="14" font-weight="600">5 Artikel Terbaru</text>
+    <text x="908" y="318" fill="#4F46E5" font-size="12" font-weight="500" text-anchor="end">Lihat semua →</text>
+    <line x1="272" y1="336" x2="932" y2="336" stroke="#E4E4E7" />
+
+    <!-- Rows -->
+    <text x="296" y="370" fill="#09090B" font-size="13.5" font-weight="500">Transformasi Digital Manufaktur 2026</text>
+    <text x="296" y="390" fill="#71717A" font-size="12">Insights · Diperbarui 12 menit lalu</text>
+    <rect x="836" y="362" width="72" height="24" rx="12" fill="#ECFDF5" />
+    <text x="872" y="378" fill="#047857" font-size="11.5" font-weight="500" text-anchor="middle">Published</text>
+    <line x1="272" y1="412" x2="932" y2="412" stroke="#F4F4F5" />
+
+    <text x="296" y="446" fill="#09090B" font-size="13.5" font-weight="500">Studi Kasus: Efisiensi Supply Chain PT Nusantara</text>
+    <text x="296" y="466" fill="#71717A" font-size="12">Case Study · Diperbarui 2 jam lalu</text>
+    <rect x="854" y="438" width="54" height="24" rx="12" fill="#FEF3C7" />
+    <text x="881" y="454" fill="#B45309" font-size="11.5" font-weight="500" text-anchor="middle">Draft</text>
+    <line x1="272" y1="488" x2="932" y2="488" stroke="#F4F4F5" />
+
+    <text x="296" y="522" fill="#09090B" font-size="13.5" font-weight="500">Rilis Laporan Keberlanjutan Q4</text>
+    <text x="296" y="542" fill="#71717A" font-size="12">Press Release · Kemarin</text>
+    <rect x="836" y="514" width="72" height="24" rx="12" fill="#ECFDF5" />
+    <text x="872" y="530" fill="#047857" font-size="11.5" font-weight="500" text-anchor="middle">Published</text>
+    <line x1="272" y1="564" x2="932" y2="564" stroke="#F4F4F5" />
+
+    <text x="296" y="598" fill="#09090B" font-size="13.5" font-weight="500">Panduan Integrasi ERP &amp; Cloud Security</text>
+    <text x="296" y="618" fill="#71717A" font-size="12">Engineering · 3 hari lalu</text>
+    <rect x="836" y="590" width="72" height="24" rx="12" fill="#ECFDF5" />
+    <text x="872" y="606" fill="#047857" font-size="11.5" font-weight="500" text-anchor="middle">Published</text>
+    <line x1="272" y1="640" x2="932" y2="640" stroke="#F4F4F5" />
+
+    <text x="296" y="674" fill="#09090B" font-size="13.5" font-weight="500">Rekap Partnership Summit Jakarta</text>
+    <text x="296" y="694" fill="#71717A" font-size="12">Events · 5 hari lalu</text>
+    <rect x="854" y="666" width="54" height="24" rx="12" fill="#FEF3C7" />
+    <text x="881" y="682" fill="#B45309" font-size="11.5" font-weight="500" text-anchor="middle">Draft</text>
+  </g>
+
+  <g id="ContactSubmissions">
+    <rect x="956" y="286" width="456" height="430" rx="10" fill="#FFFFFF" stroke="#E4E4E7" />
+    <text x="980" y="318" fill="#09090B" font-size="14" font-weight="600">Pesan Kontak Terbaru</text>
+    <text x="1388" y="318" fill="#4F46E5" font-size="12" font-weight="500" text-anchor="end">Buka Inbox →</text>
+    <line x1="956" y1="336" x2="1412" y2="336" stroke="#E4E4E7" />
+
+    <text x="980" y="370" fill="#09090B" font-size="13.5" font-weight="500">Rina Kusuma · PT Sinar Jaya</text>
+    <text x="980" y="390" fill="#71717A" font-size="12">Permintaan proposal enterprise · 8m lalu</text>
+    <rect x="1340" y="362" width="48" height="24" rx="12" fill="#EEF2FF" />
+    <text x="1364" y="378" fill="#4338CA" font-size="11.5" font-weight="600" text-anchor="middle">New</text>
+    <line x1="956" y1="412" x2="1412" y2="412" stroke="#F4F4F5" />
+
+    <text x="980" y="446" fill="#09090B" font-size="13.5" font-weight="500">Budi Santoso</text>
+    <text x="980" y="466" fill="#71717A" font-size="12">Jadwal demo layanan cloud · 1j lalu</text>
+    <rect x="1340" y="438" width="48" height="24" rx="12" fill="#EEF2FF" />
+    <text x="1364" y="454" fill="#4338CA" font-size="11.5" font-weight="600" text-anchor="middle">New</text>
+    <line x1="956" y1="488" x2="1412" y2="488" stroke="#F4F4F5" />
+
+    <text x="980" y="522" fill="#09090B" font-size="13.5" font-weight="500">Ayu Pratiwi · Media Partner</text>
+    <text x="980" y="542" fill="#71717A" font-size="12">Undangan wawancara CEO · 4j lalu</text>
+    <rect x="1340" y="514" width="48" height="24" rx="12" fill="#EEF2FF" />
+    <text x="1364" y="530" fill="#4338CA" font-size="11.5" font-weight="600" text-anchor="middle">New</text>
+    <line x1="956" y1="564" x2="1412" y2="564" stroke="#F4F4F5" />
+
+    <text x="980" y="598" fill="#09090B" font-size="13.5" font-weight="500">Hendra Wijaya</text>
+    <text x="980" y="618" fill="#71717A" font-size="12">Pertanyaan kemitraan regional · Kemarin</text>
+    <rect x="1338" y="590" width="50" height="24" rx="12" fill="#F4F4F5" />
+    <text x="1363" y="606" fill="#52525B" font-size="11.5" font-weight="500" text-anchor="middle">Read</text>
+    <line x1="956" y1="640" x2="1412" y2="640" stroke="#F4F4F5" />
+
+    <text x="980" y="674" fill="#09090B" font-size="13.5" font-weight="500">Dina Lestari</text>
+    <text x="980" y="694" fill="#71717A" font-size="12">Karier &amp; posisi frontend · 2h lalu</text>
+    <rect x="1338" y="666" width="50" height="24" rx="12" fill="#F4F4F5" />
+    <text x="1363" y="682" fill="#52525B" font-size="11.5" font-weight="500" text-anchor="middle">Read</text>
+  </g>
+</svg>

@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" fill="none">
+  <defs>
+    <style>
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .mono { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; }
+    </style>
+  </defs>
+  <rect width="1440" height="900" fill="#FAFAFA" />
+  <g id="Sidebar">
+  <rect x="0" y="0" width="240" height="900" fill="#FFFFFF" />
+  <line x1="240" y1="0" x2="240" y2="900" stroke="#E4E4E7" stroke-width="1" />
+  <rect x="16" y="16" width="32" height="32" rx="8" fill="#18181B" />
+  <text x="32" y="37" fill="#FFFFFF" font-size="15" font-weight="700" text-anchor="middle">C</text>
+  <text x="58" y="30" fill="#09090B" font-size="14" font-weight="600">CompanyCMS</text>
+  <text x="58" y="45" fill="#71717A" font-size="11">Production · v1.0</text>
+  <line x1="16" y1="64" x2="224" y2="64" stroke="#E4E4E7" stroke-width="1" />
+  <text x="20" y="90" fill="#71717A" font-size="11" font-weight="600" letter-spacing="0.8">OVERVIEW</text>
+  <circle cx="28" cy="118" r="3" fill="#A1A1AA" />
+  <text x="42" y="122" fill="#52525B" font-size="13" font-weight="500">Dashboard</text>
+  <text x="20" y="164" fill="#71717A" font-size="11" font-weight="600" letter-spacing="0.8">CONTENT</text>
+  <circle cx="28" cy="188" r="3" fill="#A1A1AA" />
+  <text x="42" y="192" fill="#52525B" font-size="13" font-weight="500">Pages</text>
+  <text x="216" y="192" fill="#71717A" font-size="12" text-anchor="end">14</text>
+  <circle cx="28" cy="224" r="3" fill="#A1A1AA" />
+  <text x="42" y="228" fill="#52525B" font-size="13" font-weight="500">Blog Posts</text>
+  <text x="216" y="228" fill="#71717A" font-size="12" text-anchor="end">38</text>
+  <circle cx="28" cy="260" r="3" fill="#A1A1AA" />
+  <text x="42" y="264" fill="#52525B" font-size="13" font-weight="500">Categories</text>
+  <circle cx="28" cy="296" r="3" fill="#A1A1AA" />
+  <text x="42" y="300" fill="#52525B" font-size="13" font-weight="500">Media Library</text>
+  <text x="20" y="342" fill="#71717A" font-size="11" font-weight="600" letter-spacing="0.8">WEBSITE</text>
+  <circle cx="28" cy="366" r="3" fill="#A1A1AA" />
+  <text x="42" y="370" fill="#52525B" font-size="13" font-weight="500">Navigation Menus</text>
+  <circle cx="28" cy="402" r="3" fill="#A1A1AA" />
+  <text x="42" y="406" fill="#52525B" font-size="13" font-weight="500">URL Redirects</text>
+  <rect x="12" y="420" width="216" height="36" rx="8" fill="#F4F4F5" stroke="#E4E4E7" />
+  <circle cx="28" cy="438" r="3.5" fill="#18181B" />
+  <text x="42" y="442" fill="#09090B" font-size="13" font-weight="600">Contact Submissions</text>
+  <rect x="196" y="428" width="24" height="20" rx="10" fill="#4F46E5" />
+  <text x="208" y="442" fill="#FFFFFF" font-size="11" font-weight="600" text-anchor="middle">4</text>
+  <text x="20" y="486" fill="#71717A" font-size="11" font-weight="600" letter-spacing="0.8">SYSTEM</text>
+  <circle cx="28" cy="510" r="3" fill="#A1A1AA" />
+  <text x="42" y="514" fill="#52525B" font-size="13" font-weight="500">Users</text>
+  <circle cx="28" cy="546" r="3" fill="#A1A1AA" />
+  <text x="42" y="550" fill="#52525B" font-size="13" font-weight="500">Roles &amp; Permissions</text>
+  <circle cx="28" cy="582" r="3" fill="#A1A1AA" />
+  <text x="42" y="586" fill="#52525B" font-size="13" font-weight="500">Website Settings</text>
+  <circle cx="28" cy="618" r="3" fill="#A1A1AA" />
+  <text x="42" y="622" fill="#52525B" font-size="13" font-weight="500">Activity Logs</text>
+</g>
+  <g id="Topbar">
+  <rect x="240" y="0" width="1200" height="56" fill="#FFFFFF" />
+  <line x1="240" y1="56" x2="1440" y2="56" stroke="#E4E4E7" stroke-width="1" />
+  <text x="272" y="33" fill="#71717A" font-size="13">Website  /</text>
+  <text x="349" y="33" fill="#09090B" font-size="13" font-weight="600">Contact Submissions</text>
+    <rect x="1080" y="12" width="240" height="32" rx="8" fill="#F4F4F5" stroke="#E4E4E7" />
+  <text x="1096" y="32" fill="#71717A" font-size="12">Cari halaman, post, media...</text>
+  <rect x="1282" y="18" width="28" height="20" rx="5" fill="#FFFFFF" stroke="#E4E4E7" />
+  <text x="1296" y="32" fill="#52525B" font-size="11" class="mono" text-anchor="middle">⌘K</text>
+  <circle cx="1392" cy="28" r="16" fill="#F4F4F5" stroke="#E4E4E7" />
+  <text x="1392" y="32" fill="#09090B" font-size="12" font-weight="600" text-anchor="middle">ML</text>
+</g>
+  <g id="ContactHeader">
+    <text x="272" y="102" fill="#09090B" font-size="22" font-weight="600">Contact Submissions</text>
+    <text x="272" y="122" fill="#71717A" font-size="13">Kotak masuk formulir kontak publik dengan status tindak lanjut &amp; proteksi spam.</text>
+    <rect x="1282" y="84" width="130" height="36" rx="8" fill="#FFFFFF" stroke="#E4E4E7" />
+    <text x="1347" y="106" fill="#09090B" font-size="12.5" font-weight="500" text-anchor="middle">Export CSV</text>
+  </g>
+  <g id="InboxSplit">
+    <rect x="272" y="148" width="1140" height="580" rx="10" fill="#FFFFFF" stroke="#E4E4E7" />
+    <rect x="272" y="148" width="396" height="56" rx="10" fill="#FAFAFA" />
+    <line x1="272" y1="204" x2="668" y2="204" stroke="#E4E4E7" />
+    <line x1="668" y1="148" x2="668" y2="728" stroke="#E4E4E7" />
+
+    <rect x="288" y="160" width="76" height="30" rx="7" fill="#18181B" />
+    <text x="326" y="179" fill="#FFFFFF" font-size="11.5" font-weight="500" text-anchor="middle">New (4)</text>
+    <rect x="372" y="160" width="70" height="30" rx="7" fill="#FFFFFF" stroke="#E4E4E7" />
+    <text x="407" y="179" fill="#52525B" font-size="11.5" font-weight="500" text-anchor="middle">Read</text>
+    <rect x="450" y="160" width="78" height="30" rx="7" fill="#FFFFFF" stroke="#E4E4E7" />
+    <text x="489" y="179" fill="#52525B" font-size="11.5" font-weight="500" text-anchor="middle">Archived</text>
+
+    
+    <rect x="272" y="204" width="396" height="96" fill="#F4F4F5" />
+    <circle cx="290" cy="228" r="4" fill="#4F46E5" />
+    <text x="304" y="232" fill="#09090B" font-size="13.5" font-weight="600">Rina Kusuma</text>
+    <text x="648" y="232" fill="#71717A" font-size="11.5" text-anchor="end">8m</text>
+    <text x="304" y="252" fill="#52525B" font-size="12" font-weight="500">Permintaan proposal enterprise</text>
+    <text x="304" y="272" fill="#71717A" font-size="11.5">PT Sinar Jaya</text>
+    <line x1="272" y1="300" x2="668" y2="300" stroke="#E4E4E7" />
+    <rect x="272" y="300" width="396" height="96" fill="#FFFFFF" />
+    <circle cx="290" cy="324" r="4" fill="#4F46E5" />
+    <text x="304" y="328" fill="#09090B" font-size="13.5" font-weight="600">Budi Santoso</text>
+    <text x="648" y="328" fill="#71717A" font-size="11.5" text-anchor="end">1j</text>
+    <text x="304" y="348" fill="#52525B" font-size="12" font-weight="500">Jadwal demo layanan cloud</text>
+    <text x="304" y="368" fill="#71717A" font-size="11.5">CloudTech ID</text>
+    <line x1="272" y1="396" x2="668" y2="396" stroke="#E4E4E7" />
+    <rect x="272" y="396" width="396" height="96" fill="#FFFFFF" />
+    <circle cx="290" cy="420" r="4" fill="#4F46E5" />
+    <text x="304" y="424" fill="#09090B" font-size="13.5" font-weight="600">Ayu Pratiwi</text>
+    <text x="648" y="424" fill="#71717A" font-size="11.5" text-anchor="end">4j</text>
+    <text x="304" y="444" fill="#52525B" font-size="12" font-weight="500">Undangan wawancara CEO</text>
+    <text x="304" y="464" fill="#71717A" font-size="11.5">Media Partner</text>
+    <line x1="272" y1="492" x2="668" y2="492" stroke="#E4E4E7" />
+    <rect x="272" y="492" width="396" height="96" fill="#FFFFFF" />
+    
+    <text x="304" y="520" fill="#09090B" font-size="13.5" font-weight="600">Hendra Wijaya</text>
+    <text x="648" y="520" fill="#71717A" font-size="11.5" text-anchor="end">Kemarin</text>
+    <text x="304" y="540" fill="#52525B" font-size="12" font-weight="500">Pertanyaan kemitraan regional</text>
+    <text x="304" y="560" fill="#71717A" font-size="11.5">Kemitraan</text>
+    <line x1="272" y1="588" x2="668" y2="588" stroke="#E4E4E7" />
+    <rect x="272" y="588" width="396" height="96" fill="#FFFFFF" />
+    
+    <text x="304" y="616" fill="#09090B" font-size="13.5" font-weight="600">Dina Lestari</text>
+    <text x="648" y="616" fill="#71717A" font-size="11.5" text-anchor="end">2h</text>
+    <text x="304" y="636" fill="#52525B" font-size="12" font-weight="500">Karier &amp; posisi frontend</text>
+    <text x="304" y="656" fill="#71717A" font-size="11.5">Pelamar</text>
+    <line x1="272" y1="684" x2="668" y2="684" stroke="#E4E4E7" />
+
+    <!-- Detail Reading Pane -->
+    <text x="700" y="190" fill="#09090B" font-size="17" font-weight="600">Permintaan proposal enterprise</text>
+    <rect x="1280" y="168" width="104" height="30" rx="8" fill="#EEF2FF" />
+    <text x="1332" y="187" fill="#4338CA" font-size="12" font-weight="600" text-anchor="middle">Status: New ▾</text>
+
+    <text x="700" y="218" fill="#52525B" font-size="13" font-weight="500">Rina Kusuma · PT Sinar Jaya</text>
+    <text x="700" y="238" fill="#71717A" font-size="12" class="mono">rina.kusuma@sinarjaya.co.id  ·  +62 812-3456-7890  ·  3 Des 2026 14:38</text>
+    <line x1="700" y1="258" x2="1384" y2="258" stroke="#E4E4E7" />
+
+    <text x="700" y="294" fill="#09090B" font-size="13.5">Halo Tim Solusi Digital,</text>
+    <text x="700" y="324" fill="#3F3F46" font-size="13.5">Kami dari PT Sinar Jaya berencana melakukan modernisasi sistem ERP dan portal</text>
+    <text x="700" y="346" fill="#3F3F46" font-size="13.5">internal perusahaan untuk 350 pengguna pada Q1 2027. Mohon informasi mengenai</text>
+    <text x="700" y="368" fill="#3F3F46" font-size="13.5">paket layanan enterprise serta ketersediaan jadwal demo minggu depan.</text>
+    <text x="700" y="402" fill="#3F3F46" font-size="13.5">Terima kasih,</text>
+    <text x="700" y="424" fill="#09090B" font-size="13.5" font-weight="600">Rina Kusuma — Head of IT</text>
+
+    <line x1="700" y1="466" x2="1384" y2="466" stroke="#E4E4E7" />
+    <text x="700" y="496" fill="#52525B" font-size="12" font-weight="600">Catatan Internal Admin</text>
+    <rect x="700" y="508" width="684" height="106" rx="8" fill="#FAFAFA" stroke="#D4D4D8" />
+    <text x="716" y="534" fill="#71717A" font-size="12.5">Tambahkan catatan follow-up untuk tim sales / PIC...</text>
+
+    <rect x="700" y="636" width="154" height="38" rx="8" fill="#18181B" />
+    <text x="777" y="659" fill="#FFFFFF" font-size="12.5" font-weight="500" text-anchor="middle">Balas via Email ↗</text>
+    <rect x="866" y="636" width="140" height="38" rx="8" fill="#FFFFFF" stroke="#E4E4E7" />
+    <text x="936" y="659" fill="#09090B" font-size="12.5" font-weight="500" text-anchor="middle">Tandai Dibaca</text>
+    <rect x="1284" y="636" width="100" height="38" rx="8" fill="#FFFFFF" stroke="#FECACA" />
+    <text x="1334" y="659" fill="#DC2626" font-size="12.5" font-weight="500" text-anchor="middle">Hapus</text>
+  </g>
+</svg>

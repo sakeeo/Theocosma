@@ -1,0 +1,272 @@
+{
+  "app/Http/Controllers/Controller.php": {
+    "mtime": 1790776605.0,
+    "seen": 1796282647.0760818,
+    "ast_hash": "25a307335c0719bc9a91b3f7babd186d",
+    "semantic_hash": "25a307335c0719bc9a91b3f7babd186d"
+  },
+  "app/Models/User.php": {
+    "mtime": 1790776605.0,
+    "seen": 1796282647.0760894,
+    "ast_hash": "ca00ef9e587df52eeb3f687855f5c234",
+    "semantic_hash": "ca00ef9e587df52eeb3f687855f5c234"
+  },
+  "app/Providers/AppServiceProvider.php": {
+    "mtime": 1790776605.0,
+    "seen": 1796282647.076094,
+    "ast_hash": "c0094f35cad6bba7636002a62186dae4",
+    "semantic_hash": "c0094f35cad6bba7636002a62186dae4"
+  },
+  "artisan": {
+    "mtime": 1790776605.0,
+    "seen": 1796282647.076097,
+    "ast_hash": "e66bb13691f6184c762c196427d8e685",
+    "semantic_hash": "e66bb13691f6184c762c196427d8e685"
+  },
+  "bootstrap/app.php": {
+    "mtime": 1790776605.0,
+    "seen": 1796282647.0761,
+    "ast_hash": "d649649bd49673a6cc6b98c428f51e3a",
+    "semantic_hash": "d649649bd49673a6cc6b98c428f51e3a"
+  },
+  "bootstrap/providers.php": {
+    "mtime": 1790776605.0,
+    "seen": 1796282647.0761034,
+    "ast_hash": "888c810b5a4720916f07aa05dd2c2dd3",
+    "semantic_hash": "888c810b5a4720916f07aa05dd2c2dd3"
+  },
+  "composer.json": {
+    "mtime": 1790776605.0,
+    "seen": 1796282647.0761068,
+    "ast_hash": "b370cf2d87c4de59dd4c1c90a1f0adbd",
+    "semantic_hash": "b370cf2d87c4de59dd4c1c90a1f0adbd"
+  },
+  "config/app.php": {
+    "mtime": 1790776605.0,
+    "seen": 1796282647.07611,
+    "ast_hash": "8befef279da74e4a8e393cb3d59fd354",
+    "semantic_hash": "8befef279da74e4a8e393cb3d59fd354"
+  },
+  "config/auth.php": {
+    "mtime": 1790776605.0,
+    "seen": 1796282647.076113,
+    "ast_hash": "26354511ab860b301f2a3554bc388b91",
+    "semantic_hash": "26354511ab860b301f2a3554bc388b91"
+  },
+  "config/cache.php": {
+    "mtime": 1790776605.0,
+    "seen": 1796282647.0761156,
+    "ast_hash": "9775fa662b3c35e5f130b66f785155d2",
+    "semantic_hash": "9775fa662b3c35e5f130b66f785155d2"
+  },
+  "config/database.php": {
+    "mtime": 1790776605.0,
+    "seen": 1796282647.0761187,
+    "ast_hash": "594a01554ab7583541a8fb05a69f935f",
+    "semantic_hash": "594a01554ab7583541a8fb05a69f935f"
+  },
+  "config/filesystems.php": {
+    "mtime": 1790776605.0,
+    "seen": 1796282647.0761223,
+    "ast_hash": "bde1aa1027f0448f17348dbd93f3d7ea",
+    "semantic_hash": "bde1aa1027f0448f17348dbd93f3d7ea"
+  },
+  "config/logging.php": {
+    "mtime": 1790776605.0,
+    "seen": 1796282647.0761251,
+    "ast_hash": "57cabdaa04bc44810fedbea9ce77b052",
+    "semantic_hash": "57cabdaa04bc44810fedbea9ce77b052"
+  },
+  "config/mail.php": {
+    "mtime": 1790776605.0,
+    "seen": 1796282647.0761282,
+    "ast_hash": "18601a927b48d38337ba2077426a7d60",
+    "semantic_hash": "18601a927b48d38337ba2077426a7d60"
+  },
+  "config/queue.php": {
+    "mtime": 1790776605.0,
+    "seen": 1796282647.0761313,
+    "ast_hash": "f98ce92e7bf51db1fabaf8a30e12fc5a",
+    "semantic_hash": "f98ce92e7bf51db1fabaf8a30e12fc5a"
+  },
+  "config/services.php": {
+    "mtime": 1790776605.0,
+    "seen": 1796282647.0761344,
+    "ast_hash": "918f5aa09663e375f4570301a91548f9",
+    "semantic_hash": "918f5aa09663e375f4570301a91548f9"
+  },
+  "config/session.php": {
+    "mtime": 1790776605.0,
+    "seen": 1796282647.0761375,
+    "ast_hash": "5ea7169252ec3cc7fad471f5cd0d7678",
+    "semantic_hash": "5ea7169252ec3cc7fad471f5cd0d7678"
+  },
+  "database/factories/UserFactory.php": {
+    "mtime": 1790776605.0,
+    "seen": 1796282647.0761406,
+    "ast_hash": "1c9f381f9c2bc3027971a3bfdbe99164",
+    "semantic_hash": "1c9f381f9c2bc3027971a3bfdbe99164"
+  },
+  "database/migrations/0001_01_01_000000_create_users_table.php": {
+    "mtime": 1790776605.0,
+    "seen": 1796282647.0761433,
+    "ast_hash": "138280095e9d19f2ba6fb830415602e2",
+    "semantic_hash": "138280095e9d19f2ba6fb830415602e2"
+  },
+  "database/migrations/0001_01_01_000001_create_cache_table.php": {
+    "mtime": 1790776605.0,
+    "seen": 1796282647.0761464,
+    "ast_hash": "6952fb360e8d8b84e6f47573e4459d48",
+    "semantic_hash": "6952fb360e8d8b84e6f47573e4459d48"
+  },
+  "database/migrations/0001_01_01_000002_create_jobs_table.php": {
+    "mtime": 1790776605.0,
+    "seen": 1796282647.0761495,
+    "ast_hash": "b0603b9fa0a27473971da76bb0c42ee1",
+    "semantic_hash": "b0603b9fa0a27473971da76bb0c42ee1"
+  },
+  "database/seeders/DatabaseSeeder.php": {
+    "mtime": 1790776605.0,
+    "seen": 1796282647.0761526,
+    "ast_hash": "ab1e985d74209458e33e0f4eb89fb77e",
+    "semantic_hash": "ab1e985d74209458e33e0f4eb89fb77e"
+  },
+  "package.json": {
+    "mtime": 1790776605.0,
+    "seen": 1796282647.0761561,
+    "ast_hash": "59ec21ff5f1f5b3acb8f2f82c8b6dc77",
+    "semantic_hash": "59ec21ff5f1f5b3acb8f2f82c8b6dc77"
+  },
+  "public/index.php": {
+    "mtime": 1790776605.0,
+    "seen": 1796282647.076159,
+    "ast_hash": "d8eda274115af5fd2aaa8230af329ef7",
+    "semantic_hash": "d8eda274115af5fd2aaa8230af329ef7"
+  },
+  "resources/js/app.js": {
+    "mtime": 1790776605.0,
+    "seen": 1796282647.076162,
+    "ast_hash": "b519d08ef66fd54910edbedba6181ec2",
+    "semantic_hash": "b519d08ef66fd54910edbedba6181ec2"
+  },
+  "resources/views/welcome.blade.php": {
+    "mtime": 1790776605.0,
+    "seen": 1796282647.0761652,
+    "ast_hash": "1a03818ea91deb4f3989c6c994e5867c",
+    "semantic_hash": "1a03818ea91deb4f3989c6c994e5867c"
+  },
+  "routes/console.php": {
+    "mtime": 1790776605.0,
+    "seen": 1796282647.0761683,
+    "ast_hash": "3c6ce2e6d16444282b24a9aa63885563",
+    "semantic_hash": "3c6ce2e6d16444282b24a9aa63885563"
+  },
+  "routes/web.php": {
+    "mtime": 1790776605.0,
+    "seen": 1796282647.0761712,
+    "ast_hash": "84625c52e743b1a4178bb27b7afb3615",
+    "semantic_hash": "84625c52e743b1a4178bb27b7afb3615"
+  },
+  "tests/Feature/ExampleTest.php": {
+    "mtime": 1790776605.0,
+    "seen": 1796282647.0761743,
+    "ast_hash": "0f4d91c9c5bbcd4e2f46cf885acb7fb6",
+    "semantic_hash": "0f4d91c9c5bbcd4e2f46cf885acb7fb6"
+  },
+  "tests/TestCase.php": {
+    "mtime": 1790776605.0,
+    "seen": 1796282647.0761774,
+    "ast_hash": "7e567dc27e68d5b57bae16af07f68907",
+    "semantic_hash": "7e567dc27e68d5b57bae16af07f68907"
+  },
+  "tests/Unit/ExampleTest.php": {
+    "mtime": 1790776605.0,
+    "seen": 1796282647.0761805,
+    "ast_hash": "3f679e9508c834f0ad95943455fcd836",
+    "semantic_hash": "3f679e9508c834f0ad95943455fcd836"
+  },
+  "vite.config.js": {
+    "mtime": 1790776605.0,
+    "seen": 1796282647.0761836,
+    "ast_hash": "8ef22d264079dab94f6d36526b0cb1bc",
+    "semantic_hash": "8ef22d264079dab94f6d36526b0cb1bc"
+  },
+  "AGENTS.md": {
+    "mtime": 1790776605.0,
+    "seen": 1796282647.0761867,
+    "ast_hash": "4b049823bd463671a9cbbe6d0fd9a302",
+    "semantic_hash": "4b049823bd463671a9cbbe6d0fd9a302"
+  },
+  "CLAUDE.md": {
+    "mtime": 1790776605.0,
+    "seen": 1796282647.0761895,
+    "ast_hash": "4b049823bd463671a9cbbe6d0fd9a302",
+    "semantic_hash": "4b049823bd463671a9cbbe6d0fd9a302"
+  },
+  "README.md": {
+    "mtime": 1796276669.7492688,
+    "seen": 1796282647.0761926,
+    "ast_hash": "1eb0476e478cf365de4f45271dcff2f3",
+    "semantic_hash": "1eb0476e478cf365de4f45271dcff2f3"
+  },
+  "docs/PRD-Laravel-Company-Profile-CMS.md": {
+    "mtime": 1796277224.1333344,
+    "seen": 1796282647.0761955,
+    "ast_hash": "e8a4e5704d522b162e8339c0fae8793f",
+    "semantic_hash": "e8a4e5704d522b162e8339c0fae8793f"
+  },
+  "docs/design/cms-dashboard-mockup.html": {
+    "mtime": 1796279710.4567087,
+    "seen": 1796282647.0761986,
+    "ast_hash": "1ec92271c4bc78e7fcb00e0e8dc0aecb",
+    "semantic_hash": "1ec92271c4bc78e7fcb00e0e8dc0aecb"
+  },
+  "docs/design/cms-dashboard-uiux-spec.md": {
+    "mtime": 1796279709.047704,
+    "seen": 1796282647.0762017,
+    "ast_hash": "c29adf467c194b1ed483ddb2238c8012",
+    "semantic_hash": "c29adf467c194b1ed483ddb2238c8012"
+  },
+  "public/robots.txt": {
+    "mtime": 1790776605.0,
+    "seen": 1796282647.0762045,
+    "ast_hash": "b6216d61c03e6ce0c9aea6ca7808f7ca",
+    "semantic_hash": "b6216d61c03e6ce0c9aea6ca7808f7ca"
+  },
+  "assets/icon.svg": {
+    "mtime": 1796276669.7532687,
+    "seen": 1796282647.0762076,
+    "ast_hash": "76d66c326e32a8bb09ded27614ed70bc",
+    "semantic_hash": "76d66c326e32a8bb09ded27614ed70bc"
+  },
+  "docs/design/cms-02-page-editor-figma.svg": {
+    "mtime": 1796280936.0696118,
+    "seen": 1796282647.0762107,
+    "ast_hash": "4b7f2390ddd615cd9bbe813673efb04f",
+    "semantic_hash": "4b7f2390ddd615cd9bbe813673efb04f"
+  },
+  "docs/design/cms-03-pages-table-figma.svg": {
+    "mtime": 1796280936.0697844,
+    "seen": 1796282647.0762138,
+    "ast_hash": "99439a3dc927d3eaa0be037617ae1622",
+    "semantic_hash": "99439a3dc927d3eaa0be037617ae1622"
+  },
+  "docs/design/cms-04-media-library-figma.svg": {
+    "mtime": 1796280936.0699213,
+    "seen": 1796282647.076217,
+    "ast_hash": "2782ec8255c173568a3c80528dccba3b",
+    "semantic_hash": "2782ec8255c173568a3c80528dccba3b"
+  },
+  "docs/design/cms-05-contact-inbox-figma.svg": {
+    "mtime": 1796280936.0700412,
+    "seen": 1796282647.076221,
+    "ast_hash": "dad95970c35901fdf19715f8b5a71722",
+    "semantic_hash": "dad95970c35901fdf19715f8b5a71722"
+  },
+  "docs/design/cms-dashboard-figma-frame.svg": {
+    "mtime": 1796279712.356715,
+    "seen": 1796282647.0762239,
+    "ast_hash": "1c6843838697c0e3232baf22729a544c",
+    "semantic_hash": "1c6843838697c0e3232baf22729a544c"
+  }
+}

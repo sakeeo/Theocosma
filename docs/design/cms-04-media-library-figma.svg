@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" fill="none">
+  <defs>
+    <style>
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .mono { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; }
+    </style>
+  </defs>
+  <rect width="1440" height="900" fill="#FAFAFA" />
+  <g id="Sidebar">
+  <rect x="0" y="0" width="240" height="900" fill="#FFFFFF" />
+  <line x1="240" y1="0" x2="240" y2="900" stroke="#E4E4E7" stroke-width="1" />
+  <rect x="16" y="16" width="32" height="32" rx="8" fill="#18181B" />
+  <text x="32" y="37" fill="#FFFFFF" font-size="15" font-weight="700" text-anchor="middle">C</text>
+  <text x="58" y="30" fill="#09090B" font-size="14" font-weight="600">CompanyCMS</text>
+  <text x="58" y="45" fill="#71717A" font-size="11">Production · v1.0</text>
+  <line x1="16" y1="64" x2="224" y2="64" stroke="#E4E4E7" stroke-width="1" />
+  <text x="20" y="90" fill="#71717A" font-size="11" font-weight="600" letter-spacing="0.8">OVERVIEW</text>
+  <circle cx="28" cy="118" r="3" fill="#A1A1AA" />
+  <text x="42" y="122" fill="#52525B" font-size="13" font-weight="500">Dashboard</text>
+  <text x="20" y="164" fill="#71717A" font-size="11" font-weight="600" letter-spacing="0.8">CONTENT</text>
+  <circle cx="28" cy="188" r="3" fill="#A1A1AA" />
+  <text x="42" y="192" fill="#52525B" font-size="13" font-weight="500">Pages</text>
+  <text x="216" y="192" fill="#71717A" font-size="12" text-anchor="end">14</text>
+  <circle cx="28" cy="224" r="3" fill="#A1A1AA" />
+  <text x="42" y="228" fill="#52525B" font-size="13" font-weight="500">Blog Posts</text>
+  <text x="216" y="228" fill="#71717A" font-size="12" text-anchor="end">38</text>
+  <circle cx="28" cy="260" r="3" fill="#A1A1AA" />
+  <text x="42" y="264" fill="#52525B" font-size="13" font-weight="500">Categories</text>
+  <rect x="12" y="278" width="216" height="36" rx="8" fill="#F4F4F5" stroke="#E4E4E7" />
+  <circle cx="28" cy="296" r="3.5" fill="#18181B" />
+  <text x="42" y="300" fill="#09090B" font-size="13" font-weight="600">Media Library</text>
+  <text x="20" y="342" fill="#71717A" font-size="11" font-weight="600" letter-spacing="0.8">WEBSITE</text>
+  <circle cx="28" cy="366" r="3" fill="#A1A1AA" />
+  <text x="42" y="370" fill="#52525B" font-size="13" font-weight="500">Navigation Menus</text>
+  <circle cx="28" cy="402" r="3" fill="#A1A1AA" />
+  <text x="42" y="406" fill="#52525B" font-size="13" font-weight="500">URL Redirects</text>
+  <circle cx="28" cy="438" r="3" fill="#A1A1AA" />
+  <text x="42" y="442" fill="#52525B" font-size="13" font-weight="500">Contact Submissions</text>
+  <rect x="196" y="428" width="24" height="20" rx="10" fill="#4F46E5" />
+  <text x="208" y="442" fill="#FFFFFF" font-size="11" font-weight="600" text-anchor="middle">4</text>
+  <text x="20" y="486" fill="#71717A" font-size="11" font-weight="600" letter-spacing="0.8">SYSTEM</text>
+  <circle cx="28" cy="510" r="3" fill="#A1A1AA" />
+  <text x="42" y="514" fill="#52525B" font-size="13" font-weight="500">Users</text>
+  <circle cx="28" cy="546" r="3" fill="#A1A1AA" />
+  <text x="42" y="550" fill="#52525B" font-size="13" font-weight="500">Roles &amp; Permissions</text>
+  <circle cx="28" cy="582" r="3" fill="#A1A1AA" />
+  <text x="42" y="586" fill="#52525B" font-size="13" font-weight="500">Website Settings</text>
+  <circle cx="28" cy="618" r="3" fill="#A1A1AA" />
+  <text x="42" y="622" fill="#52525B" font-size="13" font-weight="500">Activity Logs</text>
+</g>
+  <g id="Topbar">
+  <rect x="240" y="0" width="1200" height="56" fill="#FFFFFF" />
+  <line x1="240" y1="56" x2="1440" y2="56" stroke="#E4E4E7" stroke-width="1" />
+  <text x="272" y="33" fill="#71717A" font-size="13">Content  /</text>
+  <text x="349" y="33" fill="#09090B" font-size="13" font-weight="600">Media Library</text>
+    <rect x="1080" y="12" width="240" height="32" rx="8" fill="#F4F4F5" stroke="#E4E4E7" />
+  <text x="1096" y="32" fill="#71717A" font-size="12">Cari halaman, post, media...</text>
+  <rect x="1282" y="18" width="28" height="20" rx="5" fill="#FFFFFF" stroke="#E4E4E7" />
+  <text x="1296" y="32" fill="#52525B" font-size="11" class="mono" text-anchor="middle">⌘K</text>
+  <circle cx="1392" cy="28" r="16" fill="#F4F4F5" stroke="#E4E4E7" />
+  <text x="1392" y="32" fill="#09090B" font-size="12" font-weight="600" text-anchor="middle">ML</text>
+</g>
+  <g id="MediaHeader">
+    <text x="272" y="102" fill="#09090B" font-size="22" font-weight="600">Media Library Vault</text>
+    <text x="272" y="122" fill="#71717A" font-size="13">Katalog aset terpusat dengan konversi WebP otomatis &amp; pelacak pemakaian (media_usages).</text>
+    <rect x="1272" y="84" width="140" height="36" rx="8" fill="#18181B" />
+    <text x="1342" y="106" fill="#FFFFFF" font-size="12.5" font-weight="500" text-anchor="middle">↑ Unggah Aset</text>
+  </g>
+  <g id="MediaFilters">
+    <rect x="272" y="148" width="90" height="34" rx="8" fill="#18181B" />
+    <text x="317" y="169" fill="#FFFFFF" font-size="12" font-weight="500" text-anchor="middle">All (186)</text>
+    <rect x="370" y="148" width="96" height="34" rx="8" fill="#FFFFFF" stroke="#E4E4E7" />
+    <text x="418" y="169" fill="#52525B" font-size="12" font-weight="500" text-anchor="middle">Images (162)</text>
+    <rect x="474" y="148" width="110" height="34" rx="8" fill="#FFFFFF" stroke="#E4E4E7" />
+    <text x="529" y="169" fill="#52525B" font-size="12" font-weight="500" text-anchor="middle">Documents (24)</text>
+    <rect x="592" y="148" width="96" height="34" rx="8" fill="#FFFFFF" stroke="#E4E4E7" />
+    <text x="640" y="169" fill="#52525B" font-size="12" font-weight="500" text-anchor="middle">Unused (11)</text>
+  </g>
+  <g id="MediaGrid">
+    <rect x="272" y="204" width="236" height="220" rx="10" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2" />
+    <rect x="282" y="214" width="216" height="128" rx="7" fill="#E0E7FF" />
+    <rect x="290" y="222" width="54" height="20" rx="6" fill="#FFFFFF" opacity="0.9" />
+    <text x="317" y="236" fill="#18181B" font-size="10.5" class="mono" font-weight="600" text-anchor="middle">WEBP</text>
+    <text x="286" y="366" fill="#09090B" font-size="12.5" font-weight="600">hero-office-2026.webp</text>
+    <text x="286" y="384" fill="#71717A" font-size="11" class="mono">1920×1080 · 142 KB</text>
+    <text x="286" y="408" fill="#4F46E5" font-size="11" font-weight="500">3 usages</text>
+    <rect x="524" y="204" width="236" height="220" rx="10" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" />
+    <rect x="534" y="214" width="216" height="128" rx="7" fill="#DCFCE7" />
+    <rect x="542" y="222" width="54" height="20" rx="6" fill="#FFFFFF" opacity="0.9" />
+    <text x="569" y="236" fill="#18181B" font-size="10.5" class="mono" font-weight="600" text-anchor="middle">WEBP</text>
+    <text x="538" y="366" fill="#09090B" font-size="12.5" font-weight="600">team-leadership.webp</text>
+    <text x="538" y="384" fill="#71717A" font-size="11" class="mono">1200×800 · 98 KB</text>
+    <text x="538" y="408" fill="#4F46E5" font-size="11" font-weight="500">1 usage</text>
+    <rect x="776" y="204" width="236" height="220" rx="10" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" />
+    <rect x="786" y="214" width="216" height="128" rx="7" fill="#FEF3C7" />
+    <rect x="794" y="222" width="54" height="20" rx="6" fill="#FFFFFF" opacity="0.9" />
+    <text x="821" y="236" fill="#18181B" font-size="10.5" class="mono" font-weight="600" text-anchor="middle">PNG</text>
+    <text x="790" y="366" fill="#09090B" font-size="12.5" font-weight="600">product-architecture.png</text>
+    <text x="790" y="384" fill="#71717A" font-size="11" class="mono">1600×900 · 215 KB</text>
+    <text x="790" y="408" fill="#4F46E5" font-size="11" font-weight="500">2 usages</text>
+    <rect x="272" y="440" width="236" height="220" rx="10" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" />
+    <rect x="282" y="450" width="216" height="128" rx="7" fill="#F4F4F5" />
+    <rect x="290" y="458" width="54" height="20" rx="6" fill="#FFFFFF" opacity="0.9" />
+    <text x="317" y="472" fill="#18181B" font-size="10.5" class="mono" font-weight="600" text-anchor="middle">SVG</text>
+    <text x="286" y="602" fill="#09090B" font-size="12.5" font-weight="600">client-logo-grid.svg</text>
+    <text x="286" y="620" fill="#71717A" font-size="11" class="mono">Vector · 18 KB</text>
+    <text x="286" y="644" fill="#4F46E5" font-size="11" font-weight="500">4 usages</text>
+    <rect x="524" y="440" width="236" height="220" rx="10" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" />
+    <rect x="534" y="450" width="216" height="128" rx="7" fill="#FEE2E2" />
+    <rect x="542" y="458" width="54" height="20" rx="6" fill="#FFFFFF" opacity="0.9" />
+    <text x="569" y="472" fill="#18181B" font-size="10.5" class="mono" font-weight="600" text-anchor="middle">PDF</text>
+    <text x="538" y="602" fill="#09090B" font-size="12.5" font-weight="600">annual-report-q4.pdf</text>
+    <text x="538" y="620" fill="#71717A" font-size="11" class="mono">PDF · 2.4 MB</text>
+    <text x="538" y="644" fill="#4F46E5" font-size="11" font-weight="500">1 usage</text>
+    <rect x="776" y="440" width="236" height="220" rx="10" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" />
+    <rect x="786" y="450" width="216" height="128" rx="7" fill="#E0F2FE" />
+    <rect x="794" y="458" width="54" height="20" rx="6" fill="#FFFFFF" opacity="0.9" />
+    <text x="821" y="472" fill="#18181B" font-size="10.5" class="mono" font-weight="600" text-anchor="middle">WEBP</text>
+    <text x="790" y="602" fill="#09090B" font-size="12.5" font-weight="600">banner-sustainability.webp</text>
+    <text x="790" y="620" fill="#71717A" font-size="11" class="mono">1440×600 · 116 KB</text>
+    <text x="790" y="644" fill="#4F46E5" font-size="11" font-weight="500">Unused</text></g>
+  <g id="MediaInspector">
+    <rect x="1036" y="148" width="376" height="512" rx="10" fill="#FFFFFF" stroke="#E4E4E7" />
+    <text x="1060" y="178" fill="#09090B" font-size="14" font-weight="600">Asset Details</text>
+    <line x1="1036" y1="194" x2="1412" y2="194" stroke="#E4E4E7" />
+    <rect x="1060" y="210" width="328" height="140" rx="8" fill="#E0E7FF" />
+    <text x="1224" y="285" fill="#4338CA" font-size="13" font-weight="600" text-anchor="middle">hero-office-2026.webp</text>
+    <text x="1060" y="376" fill="#52525B" font-size="11.5" font-weight="600">Alt Text (Aksesibilitas &amp; SEO)</text>
+    <rect x="1060" y="384" width="328" height="44" rx="8" fill="#FAFAFA" stroke="#D4D4D8" />
+    <text x="1074" y="410" fill="#09090B" font-size="12">Gedung kantor pusat PT Solusi Digital Jakarta</text>
+    <text x="1060" y="454" fill="#52525B" font-size="11.5" font-weight="600">Digunakan di (3 referensi)</text>
+    <text x="1060" y="476" fill="#09090B" font-size="12">• Page: Beranda (Hero Banner)</text>
+    <text x="1060" y="496" fill="#09090B" font-size="12">• Page: Tentang Kami (Header)</text>
+    <text x="1060" y="516" fill="#09090B" font-size="12">• Post: Transformasi Digital 2026</text>
+    <rect x="1060" y="544" width="328" height="36" rx="8" fill="#FEF2F2" stroke="#FECACA" />
+    <text x="1224" y="566" fill="#DC2626" font-size="11.5" font-weight="500" text-anchor="middle">Dilindungi: Hapus referensi dulu sebelum delete</text>
+    <rect x="1060" y="596" width="158" height="36" rx="8" fill="#FFFFFF" stroke="#E4E4E7" />
+    <text x="1139" y="618" fill="#09090B" font-size="12" font-weight="500" text-anchor="middle">Copy Public URL</text>
+    <rect x="1230" y="596" width="158" height="36" rx="8" fill="#18181B" />
+    <text x="1309" y="618" fill="#FFFFFF" font-size="12" font-weight="500" text-anchor="middle">Simpan Metadata</text>
+  </g>
+</svg>

@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" fill="none">
+  <defs>
+    <style>
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .mono { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; }
+    </style>
+  </defs>
+  <rect width="1440" height="900" fill="#FAFAFA" />
+  <g id="Sidebar">
+  <rect x="0" y="0" width="240" height="900" fill="#FFFFFF" />
+  <line x1="240" y1="0" x2="240" y2="900" stroke="#E4E4E7" stroke-width="1" />
+  <rect x="16" y="16" width="32" height="32" rx="8" fill="#18181B" />
+  <text x="32" y="37" fill="#FFFFFF" font-size="15" font-weight="700" text-anchor="middle">C</text>
+  <text x="58" y="30" fill="#09090B" font-size="14" font-weight="600">CompanyCMS</text>
+  <text x="58" y="45" fill="#71717A" font-size="11">Production · v1.0</text>
+  <line x1="16" y1="64" x2="224" y2="64" stroke="#E4E4E7" stroke-width="1" />
+  <text x="20" y="90" fill="#71717A" font-size="11" font-weight="600" letter-spacing="0.8">OVERVIEW</text>
+  <circle cx="28" cy="118" r="3" fill="#A1A1AA" />
+  <text x="42" y="122" fill="#52525B" font-size="13" font-weight="500">Dashboard</text>
+  <text x="20" y="164" fill="#71717A" font-size="11" font-weight="600" letter-spacing="0.8">CONTENT</text>
+  <rect x="12" y="170" width="216" height="36" rx="8" fill="#F4F4F5" stroke="#E4E4E7" />
+  <circle cx="28" cy="188" r="3.5" fill="#18181B" />
+  <text x="42" y="192" fill="#09090B" font-size="13" font-weight="600">Pages</text>
+  <text x="216" y="192" fill="#71717A" font-size="12" text-anchor="end">14</text>
+  <circle cx="28" cy="224" r="3" fill="#A1A1AA" />
+  <text x="42" y="228" fill="#52525B" font-size="13" font-weight="500">Blog Posts</text>
+  <text x="216" y="228" fill="#71717A" font-size="12" text-anchor="end">38</text>
+  <circle cx="28" cy="260" r="3" fill="#A1A1AA" />
+  <text x="42" y="264" fill="#52525B" font-size="13" font-weight="500">Categories</text>
+  <circle cx="28" cy="296" r="3" fill="#A1A1AA" />
+  <text x="42" y="300" fill="#52525B" font-size="13" font-weight="500">Media Library</text>
+  <text x="20" y="342" fill="#71717A" font-size="11" font-weight="600" letter-spacing="0.8">WEBSITE</text>
+  <circle cx="28" cy="366" r="3" fill="#A1A1AA" />
+  <text x="42" y="370" fill="#52525B" font-size="13" font-weight="500">Navigation Menus</text>
+  <circle cx="28" cy="402" r="3" fill="#A1A1AA" />
+  <text x="42" y="406" fill="#52525B" font-size="13" font-weight="500">URL Redirects</text>
+  <circle cx="28" cy="438" r="3" fill="#A1A1AA" />
+  <text x="42" y="442" fill="#52525B" font-size="13" font-weight="500">Contact Submissions</text>
+  <rect x="196" y="428" width="24" height="20" rx="10" fill="#4F46E5" />
+  <text x="208" y="442" fill="#FFFFFF" font-size="11" font-weight="600" text-anchor="middle">4</text>
+  <text x="20" y="486" fill="#71717A" font-size="11" font-weight="600" letter-spacing="0.8">SYSTEM</text>
+  <circle cx="28" cy="510" r="3" fill="#A1A1AA" />
+  <text x="42" y="514" fill="#52525B" font-size="13" font-weight="500">Users</text>
+  <circle cx="28" cy="546" r="3" fill="#A1A1AA" />
+  <text x="42" y="550" fill="#52525B" font-size="13" font-weight="500">Roles &amp; Permissions</text>
+  <circle cx="28" cy="582" r="3" fill="#A1A1AA" />
+  <text x="42" y="586" fill="#52525B" font-size="13" font-weight="500">Website Settings</text>
+  <circle cx="28" cy="618" r="3" fill="#A1A1AA" />
+  <text x="42" y="622" fill="#52525B" font-size="13" font-weight="500">Activity Logs</text>
+</g>
+  <g id="Topbar">
+  <rect x="240" y="0" width="1200" height="56" fill="#FFFFFF" />
+  <line x1="240" y1="56" x2="1440" y2="56" stroke="#E4E4E7" stroke-width="1" />
+  <text x="272" y="33" fill="#71717A" font-size="13">Content  /</text>
+  <text x="349" y="33" fill="#09090B" font-size="13" font-weight="600">Pages</text>
+    <rect x="1080" y="12" width="240" height="32" rx="8" fill="#F4F4F5" stroke="#E4E4E7" />
+  <text x="1096" y="32" fill="#71717A" font-size="12">Cari halaman, post, media...</text>
+  <rect x="1282" y="18" width="28" height="20" rx="5" fill="#FFFFFF" stroke="#E4E4E7" />
+  <text x="1296" y="32" fill="#52525B" font-size="11" class="mono" text-anchor="middle">⌘K</text>
+  <circle cx="1392" cy="28" r="16" fill="#F4F4F5" stroke="#E4E4E7" />
+  <text x="1392" y="32" fill="#09090B" font-size="12" font-weight="600" text-anchor="middle">ML</text>
+</g>
+  <g id="PagesHeader">
+    <text x="272" y="102" fill="#09090B" font-size="22" font-weight="600">Pages</text>
+    <text x="272" y="122" fill="#71717A" font-size="13">Kelola halaman statis, hierarki breadcrumb, template, dan penetapan Homepage.</text>
+    <rect x="1280" y="84" width="132" height="36" rx="8" fill="#18181B" />
+    <text x="1346" y="106" fill="#FFFFFF" font-size="12.5" font-weight="500" text-anchor="middle">+ Halaman Baru</text>
+  </g>
+  <g id="PagesFilters">
+    <rect x="272" y="146" width="320" height="36" rx="8" fill="#FFFFFF" stroke="#E4E4E7" />
+    <text x="288" y="168" fill="#71717A" font-size="12.5">Filter judul atau slug...</text>
+    <rect x="604" y="146" width="76" height="36" rx="8" fill="#18181B" />
+    <text x="642" y="168" fill="#FFFFFF" font-size="12" font-weight="500" text-anchor="middle">All (14)</text>
+    <rect x="688" y="146" width="104" height="36" rx="8" fill="#FFFFFF" stroke="#E4E4E7" />
+    <text x="740" y="168" fill="#52525B" font-size="12" font-weight="500" text-anchor="middle">Published (11)</text>
+    <rect x="800" y="146" width="84" height="36" rx="8" fill="#FFFFFF" stroke="#E4E4E7" />
+    <text x="842" y="168" fill="#52525B" font-size="12" font-weight="500" text-anchor="middle">Draft (3)</text>
+  </g>
+  <g id="PagesTable">
+    <rect x="272" y="200" width="1140" height="546" rx="10" fill="#FFFFFF" stroke="#E4E4E7" />
+    <rect x="272" y="200" width="1140" height="42" rx="10" fill="#FAFAFA" />
+    <line x1="272" y1="242" x2="1412" y2="242" stroke="#E4E4E7" />
+    <text x="296" y="226" fill="#71717A" font-size="11.5" font-weight="600">HALAMAN &amp; SLUG</text>
+    <text x="720" y="226" fill="#71717A" font-size="11.5" font-weight="600">TEMPLATE</text>
+    <text x="890" y="226" fill="#71717A" font-size="11.5" font-weight="600">STATUS</text>
+    <text x="1060" y="226" fill="#71717A" font-size="11.5" font-weight="600">DIPERBARUI</text>
+    <text x="1384" y="226" fill="#71717A" font-size="11.5" font-weight="600" text-anchor="end">AKSI</text>
+    
+    <text x="296" y="292" fill="#09090B" font-size="13.5" font-weight="600">Beranda</text>
+    <rect x="366" y="277" width="72" height="20" rx="10" fill="#EEF2FF" /><text x="402" y="291" fill="#4338CA" font-size="10.5" font-weight="600" text-anchor="middle">Homepage</text>
+    <text x="296" y="310" fill="#71717A" font-size="11.5" class="mono">/home</text>
+    <rect x="720" y="278" width="76" height="24" rx="6" fill="#F4F4F5" />
+    <text x="758" y="294" fill="#52525B" font-size="11.5" class="mono" text-anchor="middle">home</text>
+    <rect x="890" y="278" width="76" height="24" rx="12" fill="#ECFDF5" /><text x="928" y="294" fill="#047857" font-size="11.5" font-weight="500" text-anchor="middle">Published</text>
+    <text x="1060" y="294" fill="#71717A" font-size="12">12 menit lalu</text>
+    <text x="1384" y="294" fill="#52525B" font-size="12" font-weight="500" text-anchor="end">Preview   ·   Edit</text>
+    <line x1="272" y1="326" x2="1412" y2="326" stroke="#F4F4F5" />
+    <text x="296" y="358" fill="#09090B" font-size="13.5" font-weight="600">Tentang Kami</text>
+    
+    <text x="296" y="376" fill="#71717A" font-size="11.5" class="mono">/about</text>
+    <rect x="720" y="344" width="76" height="24" rx="6" fill="#F4F4F5" />
+    <text x="758" y="360" fill="#52525B" font-size="11.5" class="mono" text-anchor="middle">about</text>
+    <rect x="890" y="344" width="76" height="24" rx="12" fill="#ECFDF5" /><text x="928" y="360" fill="#047857" font-size="11.5" font-weight="500" text-anchor="middle">Published</text>
+    <text x="1060" y="360" fill="#71717A" font-size="12">2 jam lalu</text>
+    <text x="1384" y="360" fill="#52525B" font-size="12" font-weight="500" text-anchor="end">Preview   ·   Edit</text>
+    <line x1="272" y1="392" x2="1412" y2="392" stroke="#F4F4F5" />
+    <text x="296" y="424" fill="#09090B" font-size="13.5" font-weight="600">Layanan &amp; Solusi</text>
+    
+    <text x="296" y="442" fill="#71717A" font-size="11.5" class="mono">/services</text>
+    <rect x="720" y="410" width="76" height="24" rx="6" fill="#F4F4F5" />
+    <text x="758" y="426" fill="#52525B" font-size="11.5" class="mono" text-anchor="middle">services</text>
+    <rect x="890" y="410" width="76" height="24" rx="12" fill="#ECFDF5" /><text x="928" y="426" fill="#047857" font-size="11.5" font-weight="500" text-anchor="middle">Published</text>
+    <text x="1060" y="426" fill="#71717A" font-size="12">Kemarin</text>
+    <text x="1384" y="426" fill="#52525B" font-size="12" font-weight="500" text-anchor="end">Preview   ·   Edit</text>
+    <line x1="272" y1="458" x2="1412" y2="458" stroke="#F4F4F5" />
+    <text x="296" y="490" fill="#09090B" font-size="13.5" font-weight="600">Kontak Perusahaan</text>
+    
+    <text x="296" y="508" fill="#71717A" font-size="11.5" class="mono">/contact</text>
+    <rect x="720" y="476" width="76" height="24" rx="6" fill="#F4F4F5" />
+    <text x="758" y="492" fill="#52525B" font-size="11.5" class="mono" text-anchor="middle">contact</text>
+    <rect x="890" y="476" width="76" height="24" rx="12" fill="#ECFDF5" /><text x="928" y="492" fill="#047857" font-size="11.5" font-weight="500" text-anchor="middle">Published</text>
+    <text x="1060" y="492" fill="#71717A" font-size="12">3 hari lalu</text>
+    <text x="1384" y="492" fill="#52525B" font-size="12" font-weight="500" text-anchor="end">Preview   ·   Edit</text>
+    <line x1="272" y1="524" x2="1412" y2="524" stroke="#F4F4F5" />
+    <text x="296" y="556" fill="#09090B" font-size="13.5" font-weight="600">Karier &amp; Budaya</text>
+    
+    <text x="296" y="574" fill="#71717A" font-size="11.5" class="mono">/careers</text>
+    <rect x="720" y="542" width="76" height="24" rx="6" fill="#F4F4F5" />
+    <text x="758" y="558" fill="#52525B" font-size="11.5" class="mono" text-anchor="middle">default</text>
+    <rect x="890" y="542" width="56" height="24" rx="12" fill="#FEF3C7" /><text x="918" y="558" fill="#B45309" font-size="11.5" font-weight="500" text-anchor="middle">Draft</text>
+    <text x="1060" y="558" fill="#71717A" font-size="12">4 hari lalu</text>
+    <text x="1384" y="558" fill="#52525B" font-size="12" font-weight="500" text-anchor="end">Preview   ·   Edit</text>
+    <line x1="272" y1="590" x2="1412" y2="590" stroke="#F4F4F5" />
+    <text x="296" y="622" fill="#09090B" font-size="13.5" font-weight="600">Kebijakan Privasi</text>
+    
+    <text x="296" y="640" fill="#71717A" font-size="11.5" class="mono">/privacy-policy</text>
+    <rect x="720" y="608" width="76" height="24" rx="6" fill="#F4F4F5" />
+    <text x="758" y="624" fill="#52525B" font-size="11.5" class="mono" text-anchor="middle">default</text>
+    <rect x="890" y="608" width="76" height="24" rx="12" fill="#ECFDF5" /><text x="928" y="624" fill="#047857" font-size="11.5" font-weight="500" text-anchor="middle">Published</text>
+    <text x="1060" y="624" fill="#71717A" font-size="12">1 minggu lalu</text>
+    <text x="1384" y="624" fill="#52525B" font-size="12" font-weight="500" text-anchor="end">Preview   ·   Edit</text>
+    <line x1="272" y1="656" x2="1412" y2="656" stroke="#F4F4F5" />
+    <text x="296" y="688" fill="#09090B" font-size="13.5" font-weight="600">Studi Kasus Enterprise</text>
+    
+    <text x="296" y="706" fill="#71717A" font-size="11.5" class="mono">/case-studies</text>
+    <rect x="720" y="674" width="76" height="24" rx="6" fill="#F4F4F5" />
+    <text x="758" y="690" fill="#52525B" font-size="11.5" class="mono" text-anchor="middle">default</text>
+    <rect x="890" y="674" width="56" height="24" rx="12" fill="#FEF3C7" /><text x="918" y="690" fill="#B45309" font-size="11.5" font-weight="500" text-anchor="middle">Draft</text>
+    <text x="1060" y="690" fill="#71717A" font-size="12">2 minggu lalu</text>
+    <text x="1384" y="690" fill="#52525B" font-size="12" font-weight="500" text-anchor="end">Preview   ·   Edit</text>
+    <line x1="272" y1="722" x2="1412" y2="722" stroke="#F4F4F5" />
+  </g>
+</svg>

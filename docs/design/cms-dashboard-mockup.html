@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Laravel Company Profile CMS — Clean Admin UI/UX</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif);
+    color: var(--foreground);
+    font-size: 13px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono {
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-variant-numeric: tabular-nums;
+  }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* View Switcher */
+  .switcher-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .tabs {
+    display: inline-flex;
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius, 8px);
+    padding: 3px;
+    gap: 2px;
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted-foreground);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 11px;
+    border-radius: calc(var(--radius, 8px) - 2px);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .tab-btn.active {
+    background: var(--card);
+    color: var(--foreground);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+  .meta-tag {
+    font-size: 11px;
+    color: var(--muted-foreground);
+  }
+
+  /* App Frame */
+  .app-shell {
+    display: grid;
+    grid-template-columns: 184px 1fr;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius, 10px);
+    overflow: hidden;
+  }
+  @media (max-width: 600px) {
+    .app-shell { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+  }
+
+  /* Sidebar */
+  .sidebar {
+    background: var(--secondary);
+    border-right: 1px solid var(--border);
+    padding: 12px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 2px 6px 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand-mark {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+  .brand-name { font-weight: 600; font-size: 12.5px; color: var(--foreground); }
+  .brand-sub { font-size: 10.5px; color: var(--muted-foreground); }
+
+  .nav-group-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+    padding: 0 6px;
+    margin-bottom: 4px;
+  }
+  .nav-list { list-style: none; display: flex; flex-direction: column; gap: 1px; }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 8px;
+    border-radius: 6px;
+    color: var(--muted-foreground);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .nav-item:hover { background: var(--accent-surface, var(--card)); color: var(--foreground); }
+  .nav-item.active {
+    background: var(--card);
+    color: var(--foreground);
+    border: 1px solid var(--border);
+    font-weight: 600;
+  }
+  .nav-left { display: flex; align-items: center; gap: 7px; }
+  .nav-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--muted-foreground); opacity: 0.5;
+  }
+  .nav-item.active .nav-dot { background: var(--primary); opacity: 1; }
+  .nav-badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  /* Main Area */
+  .main { display: flex; flex-direction: column; min-width: 0; }
+  .topbar {
+    height: 44px;
+    border-bottom: 1px solid var(--border);
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--muted-foreground);
+  }
+  .breadcrumb strong { color: var(--foreground); font-weight: 600; }
+  .topbar-right { display: flex; align-items: center; gap: 8px; }
+  .cmd-k {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 11.5px;
+    color: var(--muted-foreground);
+  }
+  .kbd {
+    font-size: 10px;
+    padding: 1px 4px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--foreground);
+  }
+  .avatar {
+    width: 24px; height: 24px; border-radius: 999px;
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10.5px; font-weight: 600; color: var(--foreground);
+  }
+
+  /* Content Body */
+  .content { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+  .page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .page-title { font-size: 16px; font-weight: 600; letter-spacing: -0.02em; }
+  .page-sub { font-size: 11.5px; color: var(--muted-foreground); margin-top: 2px; }
+
+  .actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--foreground);
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    border-color: var(--primary);
+  }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 640px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .kpi-card {
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 12px;
+  }
+  .kpi-label { font-size: 11px; color: var(--muted-foreground); font-weight: 500; }
+  .kpi-val {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    margin: 4px 0 6px;
+    color: var(--foreground);
+  }
+  .kpi-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10.5px;
+    color: var(--muted-foreground);
+    flex-wrap: wrap;
+  }
+
+  /* Badges */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10.5px;
+    font-weight: 500;
+    padding: 1px 7px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+  }
+  .pill-dot { width: 5px; height: 5px; border-radius: 50%; }
+  .pill-pub { color: var(--success); border-color: color-mix(in srgb, var(--success) 35%, transparent); background: color-mix(in srgb, var(--success) 10%, transparent); }
+  .pill-pub .pill-dot { background: var(--success); }
+  .pill-draft { color: var(--warning); border-color: color-mix(in srgb, var(--warning) 35%, transparent); background: color-mix(in srgb, var(--warning) 10%, transparent); }
+  .pill-draft .pill-dot { background: var(--warning); }
+  .pill-new { color: var(--info); border-color: color-mix(in srgb, var(--info) 35%, transparent); background: color-mix(in srgb, var(--info) 12%, transparent); }
+  .pill-new .pill-dot { background: var(--info); }
+
+  /* Two Column Lists */
+  .split-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 640px) {
+    .split-grid { grid-template-columns: 1fr; }
+  }
+  .panel {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card);
+    overflow: hidden;
+  }
+  .panel-head {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .panel-title { font-size: 12.5px; font-weight: 600; }
+  .panel-link { font-size: 11px; color: var(--muted-foreground); }
+
+  .row-list { display: flex; flex-direction: column; }
+  .list-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .list-row:last-child { border-bottom: none; }
+  .row-main { min-width: 0; }
+  .row-title {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--foreground);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .row-sub {
+    font-size: 10.5px;
+    color: var(--muted-foreground);
+    margin-top: 1px;
+  }
+
+  /* Page Editor View */
+  .editor-grid {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+  @media (max-width: 640px) {
+    .editor-grid { grid-template-columns: 1fr; }
+  }
+  .field-box {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: var(--secondary);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .field-label { font-size: 11px; font-weight: 600; color: var(--muted-foreground); }
+  .input-mock {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 9px;
+    font-size: 12.5px;
+    color: var(--foreground);
+  }
+  .section-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card);
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .drag-handle {
+    color: var(--muted-foreground);
+    font-size: 12px;
+    letter-spacing: -1px;
+    cursor: grab;
+  }
+  .toggle-pill {
+    width: 26px; height: 14px; border-radius: 999px;
+    background: var(--success);
+    position: relative;
+    flex-shrink: 0;
+  }
+  .toggle-pill::after {
+    content: "";
+    position: absolute;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--card);
+    top: 2px; right: 2px;
+  }
+  .toggle-pill.off { background: var(--border); }
+  .toggle-pill.off::after { right: auto; left: 2px; }
+
+  .seo-meter {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--border);
+    overflow: hidden;
+    margin-top: 4px;
+  }
+  .seo-meter-fill { height: 100%; background: var(--success); border-radius: 999px; }
+
+  /* Tokens View */
+  .token-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  @media (max-width: 600px) {
+    .token-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .swatch {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--card);
+  }
+  .swatch-color { height: 34px; border-bottom: 1px solid var(--border); }
+  .swatch-info { padding: 6px 8px; }
+  .swatch-name { font-size: 11px; font-weight: 600; }
+  .swatch-hex { font-size: 10px; color: var(--muted-foreground); }
+
+  .view { display: none; }
+  .view.active { display: block; }
+</style>
+</head>
+<body>
+  <div class="switcher-bar">
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" onclick="switchView('dashboard', this)">1. Dashboard (/admin)</button>
+      <button class="tab-btn" onclick="switchView('editor', this)">2. Page Editor (PRD 9.2)</button>
+      <button class="tab-btn" onclick="switchView('tokens', this)">3. Figma Design Tokens</button>
+    </div>
+    <span class="meta-tag">Clean CMS · Linear / Vercel / Filament Style</span>
+  </div>
+
+  <!-- VIEW 1: DASHBOARD -->
+  <div id="view-dashboard" class="view active">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">C</div>
+          <div>
+            <div class="brand-name">CompanyCMS</div>
+            <div class="brand-sub">Production · v1.0</div>
+          </div>
+        </div>
+        <div>
+          <div class="nav-group-label">Overview</div>
+          <ul class="nav-list">
+            <li class="nav-item active"><span class="nav-left"><span class="nav-dot"></span>Dashboard</span></li>
+          </ul>
+        </div>
+        <div>
+          <div class="nav-group-label">Content</div>
+          <ul class="nav-list">
+            <li class="nav-item"><span class="nav-left"><span class="nav-dot"></span>Pages</span><span class="num" style="font-size:10.5px;">14</span></li>
+            <li class="nav-item"><span class="nav-left"><span class="nav-dot"></span>Blog Posts</span><span class="num" style="font-size:10.5px;">38</span></li>
+            <li class="nav-item"><span class="nav-left"><span class="nav-dot"></span>Categories</span></li>
+            <li class="nav-item"><span class="nav-left"><span class="nav-dot"></span>Media Library</span></li>
+          </ul>
+        </div>
+        <div>
+          <div class="nav-group-label">Website</div>
+          <ul class="nav-list">
+            <li class="nav-item"><span class="nav-left"><span class="nav-dot"></span>Nav Menus</span></li>
+            <li class="nav-item"><span class="nav-left"><span class="nav-dot"></span>URL Redirects</span></li>
+            <li class="nav-item"><span class="nav-left"><span class="nav-dot"></span>Contacts</span><span class="nav-badge num">4</span></li>
+          </ul>
+        </div>
+        <div>
+          <div class="nav-group-label">System</div>
+          <ul class="nav-list">
+            <li class="nav-item"><span class="nav-left"><span class="nav-dot"></span>Users & Roles</span></li>
+            <li class="nav-item"><span class="nav-left"><span class="nav-dot"></span>Settings</span></li>
+            <li class="nav-item"><span class="nav-left"><span class="nav-dot"></span>Activity Logs</span></li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="breadcrumb">
+            <span>Overview</span><span>/</span><strong>Dashboard</strong>
+          </div>
+          <div class="topbar-right">
+            <div class="cmd-k"><span>Cari halaman, post...</span><span class="kbd mono">⌘K</span></div>
+            <div class="avatar">ML</div>
+          </div>
+        </header>
+
+        <div class="content">
+          <div class="page-header">
+            <div>
+              <div class="page-title">Dashboard</div>
+              <div class="page-sub">Ringkasan konten company profile & aktivitas terbaru.</div>
+            </div>
+            <div class="actions">
+              <button class="btn">↗ Lihat Website</button>
+              <button class="btn">↑ Unggah Media</button>
+              <button class="btn">+ Tulis Artikel</button>
+              <button class="btn btn-primary">+ Halaman Baru</button>
+            </div>
+          </div>
+
+          <!-- KPI Row (DASH-01..03) -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Total Halaman</div>
+              <div class="kpi-val num">14</div>
+              <div class="kpi-meta"><span class="pill pill-pub"><span class="pill-dot"></span>11 Published</span><span>3 Draft</span></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Artikel Blog</div>
+              <div class="kpi-val num">38</div>
+              <div class="kpi-meta"><span class="pill pill-pub"><span class="pill-dot"></span>32 Published</span><span>6 Draft</span></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Pesan Kontak Baru</div>
+              <div class="kpi-val num">4</div>
+              <div class="kpi-meta"><span class="pill pill-new"><span class="pill-dot"></span>Unread</span><span>28 total</span></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Media Vault</div>
+              <div class="kpi-val num">186</div>
+              <div class="kpi-meta"><span>WebP 94%</span><span>· 412 MB</span></div>
+            </div>
+          </div>
+
+          <!-- Split Content (DASH-04 & DASH-05) -->
+          <div class="split-grid">
+            <section class="panel">
+              <div class="panel-head">
+                <div class="panel-title">5 Artikel Terbaru</div>
+                <span class="panel-link">Semua artikel →</span>
+              </div>
+              <div class="row-list">
+                <div class="list-row">
+                  <div class="row-main">
+                    <div class="row-title">Transformasi Digital Manufaktur 2026</div>
+                    <div class="row-sub">Insights · Diperbarui 12 menit lalu</div>
+                  </div>
+                  <span class="pill pill-pub"><span class="pill-dot"></span>Published</span>
+                </div>
+                <div class="list-row">
+                  <div class="row-main">
+                    <div class="row-title">Studi Kasus: Efisiensi Supply Chain PT Nusantara</div>
+                    <div class="row-sub">Case Study · Diperbarui 2 jam lalu</div>
+                  </div>
+                  <span class="pill pill-draft"><span class="pill-dot"></span>Draft</span>
+                </div>
+                <div class="list-row">
+                  <div class="row-main">
+                    <div class="row-title">Rilis Laporan Keberlanjutan Q4</div>
+                    <div class="row-sub">Press Release · Kemarin</div>
+                  </div>
+                  <span class="pill pill-pub"><span class="pill-dot"></span>Published</span>
+                </div>
+                <div class="list-row">
+                  <div class="row-main">
+                    <div class="row-title">Panduan Integrasi ERP & Cloud Security</div>
+                    <div class="row-sub">Engineering · 3 hari lalu</div>
+                  </div>
+                  <span class="pill pill-pub"><span class="pill-dot"></span>Published</span>
+                </div>
+                <div class="list-row">
+                  <div class="row-main">
+                    <div class="row-title">Rekap Partnership Summit Jakarta</div>
+                    <div class="row-sub">Events · 5 hari lalu</div>
+                  </div>
+                  <span class="pill pill-draft"><span class="pill-dot"></span>Draft</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div class="panel-title">Pesan Kontak Terbaru</div>
+                <span class="panel-link">Inbox →</span>
+              </div>
+              <div class="row-list">
+                <div class="list-row">
+                  <div class="row-main">
+                    <div class="row-title">Rina Kusuma · PT Sinar Jaya</div>
+                    <div class="row-sub">Permintaan proposal enterprise · 8m lalu</div>
+                  </div>
+                  <span class="pill pill-new"><span class="pill-dot"></span>New</span>
+                </div>
+                <div class="list-row">
+                  <div class="row-main">
+                    <div class="row-title">Budi Santoso</div>
+                    <div class="row-sub">Jadwal demo layanan cloud · 1j lalu</div>
+                  </div>
+                  <span class="pill pill-new"><span class="pill-dot"></span>New</span>
+                </div>
+                <div class="list-row">
+                  <div class="row-main">
+                    <div class="row-title">Ayu Pratiwi · Media Partner</div>
+                    <div class="row-sub">Undangan wawancara CEO · 4j lalu</div>
+                  </div>
+                  <span class="pill pill-new"><span class="pill-dot"></span>New</span>
+                </div>
+                <div class="list-row">
+                  <div class="row-main">
+                    <div class="row-title">Hendra Wijaya</div>
+                    <div class="row-sub">Pertanyaan kemitraan regional · Kemarin</div>
+                  </div>
+                  <span class="pill">Read</span>
+                </div>
+                <div class="list-row">
+                  <div class="row-main">
+                    <div class="row-title">Dina Lestari</div>
+                    <div class="row-sub">Karier & posisi frontend · 2h lalu</div>
+                  </div>
+                  <span class="pill">Read</span>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- VIEW 2: PAGE EDITOR (PRD 9.2) -->
+  <div id="view-editor" class="view">
+    <div class="app-shell" style="grid-template-columns: 1fr;">
+      <main class="main">
+        <header class="topbar">
+          <div class="breadcrumb">
+            <span>Pages</span><span>/</span><strong>Beranda (Homepage)</strong>
+            <span class="pill pill-pub" style="margin-left:4px;"><span class="pill-dot"></span>Published</span>
+          </div>
+          <div class="topbar-right">
+            <span style="font-size:11px; color:var(--warning);">● Unsaved changes</span>
+            <button class="btn">Preview Draft ↗</button>
+            <button class="btn btn-primary">Simpan Perubahan</button>
+          </div>
+        </header>
+
+        <div class="content">
+          <div class="editor-grid">
+            <!-- Left 2/3 Column -->
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <div class="field-box">
+                <div>
+                  <div class="field-label">Page Title</div>
+                  <div class="input-mock" style="margin-top:4px; font-weight:600;">Beranda — Solusi Teknologi Enterprise</div>
+                </div>
+                <div>
+                  <div class="field-label">Slug (URL)</div>
+                  <div class="input-mock mono" style="margin-top:4px; font-size:11.5px; color:var(--muted-foreground);">https://perusahaan.co.id/<strong style="color:var(--foreground);">home</strong></div>
+                </div>
+              </div>
+
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-top:2px;">
+                <div class="panel-title">Page Sections (5 aktif)</div>
+                <button class="btn btn-primary">+ Tambah Section</button>
+              </div>
+
+              <div class="section-card">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span class="drag-handle">⋮⋮</span>
+                  <div>
+                    <div class="row-title">Hero Banner <span class="mono" style="font-size:10px; color:var(--muted-foreground);">hero</span></div>
+                    <div class="row-sub">"Membangun Infrastruktur Digital yang Andal" · 2 CTA</div>
+                  </div>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <div class="toggle-pill" title="Active"></div>
+                  <button class="btn" style="padding:2px 7px;">Edit</button>
+                </div>
+              </div>
+
+              <div class="section-card">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span class="drag-handle">⋮⋮</span>
+                  <div>
+                    <div class="row-title">Layanan Utama <span class="mono" style="font-size:10px; color:var(--muted-foreground);">services_grid</span></div>
+                    <div class="row-sub">4 kartu layanan · Ikon + Deskripsi singkat</div>
+                  </div>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <div class="toggle-pill"></div>
+                  <button class="btn" style="padding:2px 7px;">Edit</button>
+                </div>
+              </div>
+
+              <div class="section-card">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span class="drag-handle">⋮⋮</span>
+                  <div>
+                    <div class="row-title">Angka & Pencapaian <span class="mono" style="font-size:10px; color:var(--muted-foreground);">stats</span></div>
+                    <div class="row-sub">120+ Klien · 99.9% Uptime · 12 Tahun</div>
+                  </div>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <div class="toggle-pill"></div>
+                  <button class="btn" style="padding:2px 7px;">Edit</button>
+                </div>
+              </div>
+
+              <div class="section-card">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span class="drag-handle">⋮⋮</span>
+                  <div>
+                    <div class="row-title">Testimoni Klien <span class="mono" style="font-size:10px; color:var(--muted-foreground);">testimonials</span></div>
+                    <div class="row-sub">3 kutipan klien · Nonaktif sementara</div>
+                  </div>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <div class="toggle-pill off"></div>
+                  <button class="btn" style="padding:2px 7px;">Edit</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right 1/3 Column -->
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <div class="field-box">
+                <div class="panel-title">Publishing</div>
+                <div>
+                  <div class="field-label">Status</div>
+                  <div class="input-mock" style="margin-top:4px;">Published</div>
+                </div>
+                <div>
+                  <div class="field-label">Template</div>
+                  <div class="input-mock mono" style="margin-top:4px; font-size:11.5px;">home</div>
+                </div>
+                <div style="display:flex; align-items:center; justify-content:space-between; padding-top:4px;">
+                  <span style="font-size:11.5px; font-weight:500;">Set as Homepage</span>
+                  <div class="toggle-pill"></div>
+                </div>
+              </div>
+
+              <div class="field-box">
+                <div class="panel-title">SEO Settings</div>
+                <div>
+                  <div style="display:flex; justify-content:space-between;">
+                    <span class="field-label">Meta Title</span>
+                    <span class="mono" style="font-size:10.5px; color:var(--success);">54 / 60</span>
+                  </div>
+                  <div class="input-mock" style="margin-top:4px; font-size:11.5px;">PT Solusi Digital — Partner Transformasi Enterprise</div>
+                  <div class="seo-meter"><div class="seo-meter-fill" style="width:90%;"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex; justify-content:space-between;">
+                    <span class="field-label">Meta Description</span>
+                    <span class="mono" style="font-size:10.5px; color:var(--success);">152 / 160</span>
+                  </div>
+                  <div class="input-mock" style="margin-top:4px; font-size:11px; color:var(--muted-foreground);">Layanan konsultasi IT, integrasi sistem, dan cloud enterprise terpercaya di Indonesia.</div>
+                  <div class="seo-meter"><div class="seo-meter-fill" style="width:95%;"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- VIEW 3: FIGMA DESIGN TOKENS -->
+  <div id="view-tokens" class="view">
+    <div class="panel" style="padding:14px;">
+      <div class="panel-title" style="margin-bottom:10px;">Figma Color Variables (Clean Monochrome + Semantic)</div>
+      <div class="token-grid">
+        <div class="swatch"><div class="swatch-color" style="background:#FAFAFA;"></div><div class="swatch-info"><div class="swatch-name">bg/canvas</div><div class="swatch-hex mono">#FAFAFA</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#FFFFFF;"></div><div class="swatch-info"><div class="swatch-name">bg/surface</div><div class="swatch-hex mono">#FFFFFF</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#E4E4E7;"></div><div class="swatch-info"><div class="swatch-name">border/default</div><div class="swatch-hex mono">#E4E4E7</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#18181B;"></div><div class="swatch-info"><div class="swatch-name">accent/primary</div><div class="swatch-hex mono">#18181B</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#4F46E5;"></div><div class="swatch-info"><div class="swatch-name">accent/brand</div><div class="swatch-hex mono">#4F46E5</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#047857;"></div><div class="swatch-info"><div class="swatch-name">status/published</div><div class="swatch-hex mono">#047857</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#B45309;"></div><div class="swatch-info"><div class="swatch-name">status/draft</div><div class="swatch-hex mono">#B45309</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#DC2626;"></div><div class="swatch-info"><div class="swatch-name">status/danger</div><div class="swatch-hex mono">#DC2626</div></div></div>
+      </div>
+      <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:11.5px; color:var(--muted-foreground);">
+        <span><strong>Font:</strong> Inter (UI) · JetBrains Mono (Slug/ID)</span>
+        <span><strong>Grid:</strong> 1440px Desktop · 240px Sidebar · 4px Base</span>
+        <span><strong>Radius:</strong> Card 10px · Input 8px · Pill 999px</span>
+      </div>
+    </div>
+  </div>
+
+<script>
+  function switchView(id, btn) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('view-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
