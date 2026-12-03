@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\UpdateSettingsRequest;
+use App\Services\Media\MediaUsageService;
 use App\Settings\CompanySettings;
 use App\Settings\GeneralSettings;
 use App\Settings\SeoDefaultSettings;
@@ -14,6 +15,10 @@ use Spatie\LaravelSettings\Settings;
 
 class SettingsController extends Controller
 {
+    public function __construct(
+        private readonly MediaUsageService $mediaUsageService,
+    ) {}
+
     /**
      * @var array<string, array{label: string, class: class-string<Settings>}>
      */
@@ -101,6 +106,12 @@ class SettingsController extends Controller
         $settings->default_locale = (string) $data['default_locale'];
         $settings->timezone = (string) $data['timezone'];
         $settings->save();
+
+        $this->mediaUsageService->sync('settings:general', 1, [
+            'logo_media_id' => $settings->logo_media_id,
+            'logo_dark_media_id' => $settings->logo_dark_media_id,
+            'favicon_media_id' => $settings->favicon_media_id,
+        ]);
     }
 
     /**
@@ -145,5 +156,9 @@ class SettingsController extends Controller
         $settings->default_og_media_id = isset($data['default_og_media_id']) ? (int) $data['default_og_media_id'] : null;
         $settings->robots_txt_custom_rules = isset($data['robots_txt_custom_rules']) ? (string) $data['robots_txt_custom_rules'] : null;
         $settings->save();
+
+        $this->mediaUsageService->sync('settings:seo', 1, [
+            'default_og_media_id' => $settings->default_og_media_id,
+        ]);
     }
 }
